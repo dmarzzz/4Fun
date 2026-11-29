@@ -1,0 +1,104 @@
+/* The "under construction" plate. Lettering and glass only; the rim, grid and terrain are drawn on the canvas
+   by ConstructionBanner.tsx. One unit (--u) is one px of a 364 x 104 plate; the plate grows with the window
+   up to 2.1x and never takes more than about a quarter of the window's height.
+   --fs (title size, in units) and --ha / --hb (the plate's current spectral colours) are set by the script. */
+.ucb {
+  --u: min(2.1px, calc((100vw - 28px) / 364), calc(24vh / 104));
+  --fs: 24;
+  --ha: 120, 170, 255;
+  --hb: 99, 230, 224;
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  left: 0;
+  right: 0;
+  z-index: 50;
+  width: calc(var(--u) * 364);
+  height: calc(var(--u) * 104);
+  margin: 0 auto;
+  color: #f6f8fc;
+  pointer-events: none; /* the page under the plate stays clickable */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ucb * {
+  box-sizing: border-box;
+}
+
+.ucb-g {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--u) * 3);
+  background: linear-gradient(180deg, rgba(9, 12, 19, 0.66), rgba(5, 7, 12, 0.56));
+  -webkit-backdrop-filter: blur(calc(var(--u) * 2.2)) brightness(0.72);
+  backdrop-filter: blur(calc(var(--u) * 2.2)) brightness(0.72);
+  box-shadow:
+    calc(var(--u) * -9) 0 calc(var(--u) * 24) rgba(var(--ha), 0.2),
+    calc(var(--u) * 9) 0 calc(var(--u) * 24) rgba(var(--hb), 0.2),
+    0 0 calc(var(--u) * 5) rgba(var(--ha), 0.32);
+}
+
+.ucb-c {
+  position: absolute;
+  left: calc(var(--u) * -20);
+  top: calc(var(--u) * -20);
+  width: calc(var(--u) * 404);
+  height: calc(var(--u) * 144);
+}
+
+.ucb-x {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(var(--u) * 13);
+  padding: calc(var(--u) * 2) calc(var(--u) * 24) 0;
+  overflow: hidden;
+  border-radius: calc(var(--u) * 3);
+}
+
+.ucb-n {
+  margin: 0;
+  font-size: calc(var(--u) * var(--fs));
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  white-space: nowrap;
+  color: #fff;
+  text-shadow:
+    0 0 calc(var(--u) * 1) rgba(0, 0, 0, 0.6),
+    0 0 calc(var(--u) * 6) rgba(var(--ha), 0.75),
+    0 0 calc(var(--u) * 16) rgba(var(--hb), 0.45);
+}
+
+.ucb-n span {
+  display: inline-block;
+}
+
+.ucb-n u {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  text-decoration: none;
+}
+
+.ucb-s {
+  margin: 0;
+  padding-left: calc(var(--u) * 1);
+  font-size: calc(var(--u) * 12.5);
+  letter-spacing: 0.24em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #e9edf5;
+  text-shadow:
+    0 0 calc(var(--u) * 3) rgba(2, 4, 8, 0.95),
+    0 0 calc(var(--u) * 1) rgba(2, 4, 8, 0.9);
+}
+
+@media print {
+  .ucb {
+    display: none;
+  }
+}
