@@ -8,6 +8,7 @@ import {
   Fira_Mono,
 } from "next/font/google"
 import { Providers } from "./providers"
+import { ConstructionBanner } from "../components/ConstructionBanner"
 
 const orbitron = Orbitron({
   subsets: ["latin"],
@@ -48,6 +49,7 @@ export default function RootLayout({
 // }}
         // className=" bg-bold-dark bg-gradient-to-tr from-[#d7269320] via-transparent to-[#0AFE9720]"
       >
+        <ConstructionBanner />
         <Providers>{children}</Providers>
       </body>
     </html>
