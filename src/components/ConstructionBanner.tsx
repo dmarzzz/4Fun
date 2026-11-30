@@ -3,9 +3,10 @@
 // The "under construction" plate, shown on every page from the root layout.
 // To take it down: remove <ConstructionBanner /> from src/app/layout.tsx (and delete this file and its .css).
 //
-// It is the DARC-1 nameplate card ("holo-rainbow") at banner size: a thin clear plate with a lit rim, holding an
-// image that has depth. Everything behind the front face is placed in 3D (units = px of a 364 x 104 plate,
-// z = distance behind the face) and projected through the plate from the viewer's eye, so moving the pointer
+// It is the DARC-1 nameplate card ("holo-rainbow") at warning size, in the middle of the window over the page:
+// a thin clear plate with a lit rim, holding an image that has depth. At rest it sits in the warning end of the
+// spectrum (yellow through red) and its rim and glow beat. Everything behind the front face is placed in 3D
+// (units = px of a plate 364 wide, z = distance behind the face) and projected through the plate from the viewer's eye, so moving the pointer
 // changes the viewing angle and the layers slide against each other. As in a rainbow hologram, the vertical
 // angle is spent on colour: the image runs through the spectrum as the pointer goes up or down, and the replay
 // colour also changes a little across the plate. The lettering sits on the front face and stays white.
@@ -17,15 +18,17 @@ import "./ConstructionBanner.css"
 
 const electrolize = Electrolize({ weight: "400", subsets: ["latin"], display: "swap" })
 
-const TITLE = "UNDER CONSTRUCTION"
+const TITLE = ["UNDER", "CONSTRUCTION"] // one line on a wide window, two on a tall one
 const NOTE = "Links may not work"
 
-const W = 364 // plate
-const H = 104
+const W = 364 // plate width; its height (H, in the same units) follows the window
+const H0 = 104
 const M = 20 // canvas margin around the plate
 const RAD = 3
 const INNER = W - 48 // the title is fitted to this width
 const FS0 = 24 // title size before fitting, in units
+const FS_MAX = 44
+const BEAT = 1.3 // seconds between warning pulses
 const D = 520 // eye distance from the plate
 const THICK = 13
 const Z_GRID = 150
@@ -100,19 +103,22 @@ export function ConstructionBanner() {
   const hostRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const nameRef = useRef<HTMLParagraphElement>(null)
+  const noteRef = useRef<HTMLParagraphElement>(null)
 
   useEffect(() => {
     const host = hostRef.current
     const cv = canvasRef.current
     const nameEl = nameRef.current
+    const noteEl = noteRef.current
     const c = cv ? cv.getContext("2d") : null
-    if (!host || !cv || !nameEl || !c) return
+    if (!host || !cv || !nameEl || !noteEl || !c) return
 
     const still = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)
     const family = electrolize.style.fontFamily
     const t0 = performance.now()
     const cur = { x: 0, y: 0, vx: 0, vy: 0, set: false }
     let scale = 1
+    let H = H0
     let k = 1
     let raf = 0
     let dead = false
@@ -125,7 +131,9 @@ export function ConstructionBanner() {
     let glyphs: [string, number, number][] = []
 
     function size() {
-      scale = host!.getBoundingClientRect().width / W || 1
+      const hr = host!.getBoundingClientRect()
+      scale = hr.width / W || 1
+      H = hr.height / scale || H0
       const dpr = Math.min(3, window.devicePixelRatio || 1)
       const w = Math.round((W + 2 * M) * scale * dpr)
       const h = Math.round((H + 2 * M) * scale * dpr)
@@ -136,23 +144,49 @@ export function ConstructionBanner() {
       k = scale * dpr
     }
 
-    // fit the title to the plate's width, then note where each letter sits so its body can be drawn behind it
+    // fit the title to the plate (its widest row to the inner width, the whole block to the height), then note
+    // where each letter sits so its body can be drawn behind it
     function measure() {
-      const sp = nameEl!.querySelectorAll("span")
-      const base = nameEl!.querySelector("u")
-      if (!sp.length || !base) return
+      const lines = nameEl!.querySelectorAll(".ucb-l")
+      if (!lines.length) return
       host!.style.setProperty("--fs", String(FS0))
       const ls = parseFloat(getComputedStyle(nameEl!).letterSpacing) || 0
-      const natural = (sp[sp.length - 1].getBoundingClientRect().right - ls - sp[0].getBoundingClientRect().left) / scale
-      if (natural > 0) fs = Math.max(14, Math.min(30, (FS0 * INNER) / natural))
+      const rows: { [y: number]: [number, number] } = {}
+      for (let i = 0; i < lines.length; i++) {
+        const bs = lines[i].querySelectorAll("b")
+        const base = lines[i].querySelector("u")
+        if (!bs.length || !base) continue
+        const y = Math.round(base.getBoundingClientRect().top)
+        const l = bs[0].getBoundingClientRect().left
+        const r = bs[bs.length - 1].getBoundingClientRect().right - ls
+        if (rows[y]) rows[y] = [Math.min(rows[y][0], l), Math.max(rows[y][1], r)]
+        else rows[y] = [l, r]
+      }
+      let natural = 0
+      for (const y in rows) natural = Math.max(natural, (rows[y][1] - rows[y][0]) / scale)
+      if (natural > 0) fs = Math.min(FS_MAX, (FS0 * INNER) / natural)
       host!.style.setProperty("--fs", fs.toFixed(3))
+      const nr = nameEl!.getBoundingClientRect()
+      const content = noteEl!.getBoundingClientRect().bottom - nr.top
+      const avail = (H - 32) * scale
+      if (content > avail && nr.height > 0) {
+        fs = Math.max(10, (fs * (avail - (content - nr.height))) / nr.height)
+        host!.style.setProperty("--fs", fs.toFixed(3))
+      }
       const hr = host!.getBoundingClientRect()
-      const by = base.getBoundingClientRect().top // an empty inline block sits on the baseline
       glyphs = []
-      for (let i = 0; i < sp.length; i++) {
-        const ch = sp[i].textContent || ""
-        if (ch.trim() === "") continue
-        glyphs.push([ch, (sp[i].getBoundingClientRect().left - hr.left) / scale - W / 2, (by - hr.top) / scale - H / 2])
+      for (let i = 0; i < lines.length; i++) {
+        const bs = lines[i].querySelectorAll("b")
+        const base = lines[i].querySelector("u")
+        if (!base) continue
+        const by = base.getBoundingClientRect().top // an empty inline block sits on the baseline
+        for (let j = 0; j < bs.length; j++) {
+          glyphs.push([
+            bs[j].textContent || "",
+            (bs[j].getBoundingClientRect().left - hr.left) / scale - W / 2,
+            (by - hr.top) / scale - H / 2,
+          ])
+        }
       }
     }
 
@@ -183,14 +217,19 @@ export function ConstructionBanner() {
       ax += rest * 0.11 + (still ? 0 : (0.045 + 0.05 * rest) * Math.sin(t * 0.31))
       ay += rest * -0.2 + (still ? 0 : 0.03 * Math.sin(t * 0.23 + 1.1))
       const tq = Math.min(1, Math.max(0, (ay + 0.25) / 0.25))
-      const lam0 = 446 + 146 * Math.pow(tq, 2.2) + rest * (still ? 30 : 34 + 40 * Math.sin(t * 0.21))
+      // at rest the plate replays in the warning end of the spectrum; the pointer still runs it through the rest
+      const lam0 = 446 + 146 * Math.pow(tq, 2.2) + rest * (still ? 150 : 150 + 22 * Math.sin(t * 0.21))
       ay *= 0.3 // vertical angle: colour, not parallax
+      // the warning pulse: comes on fast, dies away, every BEAT seconds
+      const ph = (t / BEAT) % 1
+      const beat = still ? 0.8 : Math.min(1, ph * 14) * Math.exp(-ph * 3.1)
+      host!.style.setProperty("--beat", beat.toFixed(3))
 
       // the plate's colours, for the glow around it and behind the title
       if (Math.abs(lam0 - lastGlow) > 0.75) {
         lastGlow = lam0
-        host!.style.setProperty("--ha", triplet(spec(lam0 - 55)))
-        host!.style.setProperty("--hb", triplet(spec(lam0 + 55)))
+        host!.style.setProperty("--ha", triplet(spec(lam0 - 25)))
+        host!.style.setProperty("--hb", triplet(spec(lam0 + 45)))
       }
 
       // the replay colour over the plate: wavelength rises down and across it. white = plain light mixed in
@@ -238,11 +277,12 @@ export function ConstructionBanner() {
 
       // terrain sheet
       const P: number[] = []
+      const st = Math.min(1.7, H / H0) // a taller plate holds a larger sheet
       for (let i = 0; i < TER.length; i++) {
         const v = TER[i]
         const zz = v[2] * zs
         const q = zz / (D + zz)
-        P.push(v[0] + (ex - v[0]) * q, v[1] + (ey - v[1]) * q)
+        P.push(v[0] * st + (ex - v[0] * st) * q, v[1] * st + (ey - v[1] * st) * q)
       }
       ctx.lineWidth = px * 1.15
       for (let j = 0; j < NZ; j++) {
@@ -370,15 +410,15 @@ export function ConstructionBanner() {
       ctx.stroke()
       ctx.beginPath()
       rrect(ctx, -W / 2, -H / 2, W, H, RAD)
-      ctx.lineWidth = px * 5
-      ctx.strokeStyle = "rgba(170,200,255," + (0.035 + 0.02 * hover).toFixed(3) + ")"
+      ctx.lineWidth = px * 7
+      ctx.strokeStyle = hue(0.05 + 0.13 * beat, 0)
       ctx.stroke()
       ctx.lineWidth = px * 2.6
-      ctx.strokeStyle = hue(0.17 + 0.05 * hover, 0.15)
+      ctx.strokeStyle = hue(0.17 + 0.05 * hover + 0.2 * beat, 0.15)
       ctx.stroke()
       ctx.globalCompositeOperation = "source-over"
       ctx.lineWidth = px
-      ctx.strokeStyle = hue(0.86 + 0.14 * hover, 0.5)
+      ctx.strokeStyle = hue(Math.min(1, 0.7 + 0.14 * hover + 0.3 * beat), 0.5)
       ctx.stroke()
     }
 
@@ -445,16 +485,23 @@ export function ConstructionBanner() {
 
   return (
     <div ref={hostRef} className={`ucb ${electrolize.className}`} role="note" aria-label="Under construction. Links may not work.">
+      <div className="ucb-h" />
       <div className="ucb-g" />
       <canvas ref={canvasRef} className="ucb-c" aria-hidden="true" />
       <div className="ucb-x" aria-hidden="true">
         <p ref={nameRef} className="ucb-n">
-          {TITLE.split("").map((ch, i) => (
-            <span key={i}>{ch === " " ? " " : ch}</span>
+          {TITLE.map((word) => (
+            <span key={word} className="ucb-l">
+              {word.split("").map((ch, i) => (
+                <b key={i}>{ch}</b>
+              ))}
+              <u />
+            </span>
           ))}
-          <u />
         </p>
-        <p className="ucb-s">{NOTE}</p>
+        <p ref={noteRef} className="ucb-s">
+          {NOTE}
+        </p>
       </div>
     </div>
   )
