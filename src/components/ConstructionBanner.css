@@ -3,13 +3,15 @@
    high. One unit (--u) is one px of a plate 364 units wide. On a wide window the plate is 364 x 104 units and
    the title is one line; on a tall window (a phone held upright) the plate is taller and the title is two lines.
    --fs (title size, in units), --ha / --hb (the plate's current spectral colours) and --beat (the warning
-   pulse, 0..1) are set by the script. */
+   pulse, 0..1) are set by the script, and so is --see: 1 when the plate is solid, 0 when it has cleared to a
+   ghost so the page under it can be read and clicked. */
 .ucb {
   --u: min(calc((100vw - 28px) / 364), calc(34vh / 104));
   --fs: 24;
   --ha: 255, 214, 60;
   --hb: 255, 96, 40;
   --beat: 0.8;
+  --see: 1;
   position: fixed;
   inset: 0;
   z-index: 50;
@@ -31,7 +33,7 @@
   position: absolute;
   inset: 0;
   border-radius: calc(var(--u) * 3);
-  opacity: calc(0.3 + 0.7 * var(--beat));
+  opacity: calc((0.3 + 0.7 * var(--beat)) * (0.1 + 0.9 * var(--see)));
   box-shadow:
     0 0 calc(var(--u) * 7) rgba(var(--ha), 0.6),
     calc(var(--u) * -8) 0 calc(var(--u) * 30) rgba(var(--ha), 0.34),
@@ -46,6 +48,7 @@
   background: linear-gradient(180deg, rgba(9, 10, 14, 0.76), rgba(6, 6, 9, 0.68));
   -webkit-backdrop-filter: blur(calc(var(--u) * 2.2)) brightness(0.6);
   backdrop-filter: blur(calc(var(--u) * 2.2)) brightness(0.6);
+  opacity: var(--see);
 }
 
 .ucb-c {
@@ -54,6 +57,7 @@
   top: calc(var(--u) * -20);
   width: calc(100% + var(--u) * 40);
   height: calc(100% + var(--u) * 40);
+  opacity: calc(0.22 + 0.78 * var(--see));
 }
 
 .ucb-x {
@@ -66,6 +70,7 @@
   padding: calc(var(--u) * 2) calc(var(--u) * 24) 0;
   overflow: hidden;
   border-radius: calc(var(--u) * 3);
+  opacity: calc(0.1 + 0.9 * var(--see));
 }
 
 .ucb-n {
