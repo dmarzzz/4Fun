@@ -10,7 +10,11 @@
 // changes the viewing angle and the layers slide against each other. As in a rainbow hologram, the vertical
 // angle is spent on colour: the image runs through the spectrum as the pointer goes up or down, and the replay
 // colour also changes a little across the plate. The lettering sits on the front face and stays white.
-// The plate never takes pointer events, so nothing under it stops working.
+// The plate never takes pointer events, so nothing under it stops working. Because it covers the middle of the
+// page, it also gets out of the way: with a mouse over it, it clears to a faint ghost so the page beneath can be
+// read and clicked, and comes back when the mouse leaves. On a touch screen a tap on the plate clears it for
+// CLEAR_MS (that first tap is not passed on, since whatever was under it could not be seen). Keyboard focus on
+// something under the plate clears it too.
 
 import { useEffect, useRef } from "react"
 import { Electrolize } from "next/font/google"
@@ -29,6 +33,7 @@ const INNER = W - 48 // the title is fitted to this width
 const FS0 = 24 // title size before fitting, in units
 const FS_MAX = 44
 const BEAT = 1.3 // seconds between warning pulses
+const CLEAR_MS = 8000 // how long a tap keeps the plate clear
 const D = 520 // eye distance from the plate
 const THICK = 13
 const Z_GRID = 150
@@ -124,8 +129,14 @@ export function ConstructionBanner() {
     let dead = false
     let lastT = 0
     let ptr: { x: number; y: number } | null = null
+    let ptrMouse = false
     let hover = 0
     let prox = 0
+    let see = 1 // 1 = the plate is solid, 0 = cleared to a ghost
+    let clearUntil = 0
+    let swallowUntil = 0
+    let focusClear = false
+    let timer = 0
     let fs = FS0
     let lastGlow = -1
     let glyphs: [string, number, number][] = []
@@ -209,6 +220,9 @@ export function ConstructionBanner() {
       }
       const inside = tg.has && Math.abs(tg.x) < W / 2 && Math.abs(tg.y) < H / 2 ? 1 : 0
       hover += (inside - hover) * (still ? 1 : 1 - Math.exp(-dt * 6))
+      const wantClear = (inside && ptrMouse) || now < clearUntil || focusClear
+      see += ((wantClear ? 0 : 1) - see) * (still ? 1 : 1 - Math.exp(-dt * 10))
+      host!.style.setProperty("--see", see.toFixed(3))
       prox += ((tg.has ? 1 : 0) - prox) * (still ? 1 : 1 - Math.exp(-dt * 2.5))
       // view angle (tangent). At rest: a little off axis, with a slow wander so the depth and the colour show.
       const rest = 1 - prox
@@ -441,6 +455,41 @@ export function ConstructionBanner() {
     }
     function onMove(e: PointerEvent) {
       ptr = { x: e.clientX, y: e.clientY }
+      ptrMouse = e.pointerType === "mouse"
+      if (still) once()
+    }
+    // a tap on the plate clears it for a while; if the plate was solid, the tap itself goes no further
+    function onDown(e: PointerEvent) {
+      if (e.pointerType === "mouse") return
+      const r = host!.getBoundingClientRect()
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return
+      const now = performance.now()
+      if (see > 0.5) swallowUntil = now + 800
+      clearUntil = now + CLEAR_MS
+      window.clearTimeout(timer)
+      timer = window.setTimeout(() => {
+        if (!dead && still) once()
+      }, CLEAR_MS + 50)
+      if (still) once()
+    }
+    function onClick(e: MouseEvent) {
+      if (performance.now() > swallowUntil) return
+      swallowUntil = 0
+      e.preventDefault()
+      e.stopPropagation()
+    }
+    function onFocus(e: FocusEvent) {
+      const el = e.target as Element | null
+      focusClear = false
+      if (el && el.matches && el.matches(":focus-visible")) {
+        const a = el.getBoundingClientRect()
+        const r = host!.getBoundingClientRect()
+        focusClear = a.right > r.left && a.left < r.right && a.bottom > r.top && a.top < r.bottom
+      }
+      if (still) once()
+    }
+    function onBlur() {
+      focusClear = false
       if (still) once()
     }
     function onLeave() {
@@ -458,6 +507,10 @@ export function ConstructionBanner() {
     }
 
     window.addEventListener("pointermove", onMove, { passive: true })
+    window.addEventListener("pointerdown", onDown, { passive: true })
+    window.addEventListener("click", onClick, true)
+    document.addEventListener("focusin", onFocus)
+    document.addEventListener("focusout", onBlur)
     document.documentElement.addEventListener("pointerleave", onLeave)
     document.addEventListener("visibilitychange", onVis)
     window.addEventListener("resize", onSize)
@@ -476,7 +529,12 @@ export function ConstructionBanner() {
     return () => {
       dead = true
       if (raf) cancelAnimationFrame(raf)
+      window.clearTimeout(timer)
       window.removeEventListener("pointermove", onMove)
+      window.removeEventListener("pointerdown", onDown)
+      window.removeEventListener("click", onClick, true)
+      document.removeEventListener("focusin", onFocus)
+      document.removeEventListener("focusout", onBlur)
       document.documentElement.removeEventListener("pointerleave", onLeave)
       document.removeEventListener("visibilitychange", onVis)
       window.removeEventListener("resize", onSize)
