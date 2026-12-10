@@ -28,7 +28,7 @@ const FolderStructure: React.FC<FolderStructureProps> = ({ flickerRate }) => {
               <li><a href="https://github.com/dmarzzz" target="_blank" rel="noopener noreferrer">🔗 github</a></li>
             </ul>
             <ul className="relative before:border-l ml-4 before:mr-4 before:border-b before:absolute before:-top-[3px] before:-left-3 before:w-3 before:h-4 border-white">
-              <li><a href="https://blog.dmarz.xyz/" target="_blank" rel="noopener noreferrer">🔗 blog</a></li>
+              <li><a href="https://writings.dmarz.xyz/" target="_blank" rel="noopener noreferrer">🔗 writings</a></li>
             </ul>
             {/* <ul className="relative before:border-l ml-4 before:mr-4 before:border-b before:absolute before:-top-[3px] before:-left-3 before:w-3 before:h-4 border-white">
               <li><a href="https://github.com/dmarzzz" target="_blank" rel="noopener noreferrer"> personal.html </a></li>
