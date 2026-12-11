@@ -1,7 +1,7 @@
 "use client"
 
 // The home page: the dmarz/ folder tree over a flight through tumbling blocks (tumble.ts). Folders are plain names;
-// each link out carries its company's mark. To add an entry, add it to PAGES or OUT.
+// the links out sit under socials/, each with its company's mark. To add an entry, add it to PAGES or OUT.
 
 import { useEffect, useRef } from "react"
 import Link from "next/link"
@@ -17,8 +17,12 @@ const OUT = [
   { name: "github", href: "https://github.com/dmarzzz" },
 ]
 
-const PAGES = [
-  { name: "about", href: "/about", kids: OUT },
+type Entry = { name: string; href?: string; kids?: { name: string; href: string }[] }
+
+// A folder with no href is only a heading for the links under it.
+const PAGES: Entry[] = [
+  { name: "about", href: "/about" },
+  { name: "socials", kids: OUT },
   { name: "writings", href: "https://writings.dmarz.xyz" },
   { name: "visual", href: "https://visual.dmarz.xyz" },
   { name: "talks", href: "/talks" },
@@ -60,7 +64,11 @@ export function HomeTree() {
           <ul>
             {PAGES.map((p) => (
               <li key={p.name}>
-                {p.href.startsWith("/") ? (
+                {!p.href ? (
+                  <span className="hm-dir">
+                    <b>{p.name}/</b>
+                  </span>
+                ) : p.href.startsWith("/") ? (
                   <Link href={p.href}>
                     <b>{p.name}/</b>
                   </Link>
