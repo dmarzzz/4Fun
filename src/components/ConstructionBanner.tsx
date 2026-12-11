@@ -105,8 +105,8 @@ function rrect(c: CanvasRenderingContext2D, x: number, y: number, w: number, h: 
   c.closePath()
 }
 
-// The home page and the talks list are finished, so the plate stays off them.
-const FINISHED = ["/", "/talks"]
+// The home page, the talks list and the events page are finished, so the plate stays off them.
+const FINISHED = ["/", "/talks", "/events"]
 
 export function ConstructionBanner() {
   const path = usePathname()
