@@ -4,6 +4,7 @@ html:has(.talks) { background: #03050a; }
   --bg: #03050a;
   --ink: #e8eaed;
   --dim: #7f8896;
+  --rule: color-mix(in srgb, var(--dim) 45%, transparent);
   min-height: 100vh;
   min-height: 100dvh;
   padding: 80px max(24px, env(safe-area-inset-right)) calc(110px + env(safe-area-inset-bottom)) max(clamp(28px, 9vw, 130px), env(safe-area-inset-left));
@@ -21,21 +22,57 @@ html:has(.talks) { background: #03050a; }
 .talks .tk-crumb a { display: inline-block; padding: 12px 0; }
 @media (hover: hover) { .talks .tk-crumb a:hover { color: var(--ink); } }
 .talks .tk-crumb a:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
-.talks .tk-list { display: block; min-height: 0; max-width: 78ch; }
-.talks .tk-year { margin: 0; padding: 34px 0 10px 9ch; color: var(--dim); font-size: inherit; font-weight: 400; }
-.talks .tk-row { display: grid; grid-template-columns: 9ch 1fr auto; align-items: baseline; min-height: 46px; padding: 11px 0; border-top: 1px solid color-mix(in srgb, var(--dim) 45%, transparent); }
+.talks .tk-list { display: block; min-height: 0; max-width: 100ch; }
+.talks .tk-head { margin: 0; padding: 0 0 10px; color: var(--dim); font-size: inherit; font-weight: 400; }
+.talks .tk-rest { padding-top: 84px; }
+.talks .tk-aside { margin: 0; max-width: 60ch; color: var(--dim); }
+
+/* the three to start with: a slide from the talk, then what it covers */
+.talks .tk-pick { display: grid; grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); gap: 4ch; align-items: start; padding: 26px 0 30px; border-top: 1px solid var(--rule); }
+.talks .tk-head + .tk-pick { border-top: 2px solid var(--ink); }
+.talks .tk-shot { display: block; border: 1px solid var(--rule); background: #000; }
+.talks .tk-shot img { display: block; width: 100%; height: auto; }
+.talks .tk-name { margin: -3px 0 0; font-size: 19px; line-height: 26px; font-weight: 500; text-wrap: balance; }
+.talks .tk-name a { display: inline-block; margin: -9px 0; padding: 9px 0; }
+.talks .tk-name b, .talks .tk-links b { margin: -1px -.5ch; padding: 1px .5ch; font-weight: 500; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.talks .tk-facts { margin: 8px 0 0; color: var(--dim); font-size: 13px; line-height: 19px; }
+.talks .tk-facts span + span { white-space: nowrap; }
+.talks .tk-note { margin: 14px 0 0; max-width: 58ch; text-wrap: pretty; }
+.talks .tk-links { display: flex; gap: 3ch; margin: 6px 0 -12px; }
+.talks .tk-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.talks .tk-links b { font-weight: 400; text-decoration: underline; text-decoration-color: var(--dim); text-underline-offset: 4px; }
+@media (hover: hover) {
+  .talks .tk-shot:hover, .talks .tk-pick:has(.tk-name a:hover) .tk-shot { border-color: var(--ink); }
+  .talks .tk-name a:hover b, .talks .tk-pick:has(.tk-shot:hover) .tk-name b, .talks .tk-links a:hover b { background: var(--ink); color: var(--bg); text-decoration-color: transparent; }
+}
+.talks .tk-name a:active b, .talks .tk-name a:focus-visible b, .talks .tk-links a:active b, .talks .tk-links a:focus-visible b { background: var(--ink); color: var(--bg); text-decoration-color: transparent; }
+.talks .tk-name a:focus-visible, .talks .tk-links a:focus-visible { outline: none; }
+
+/* the list */
+.talks .tk-year { margin: 0; padding: 34px 0 10px calc(9ch + 64px + 2ch); color: var(--dim); font-size: inherit; font-weight: 400; }
+.talks .tk-row { display: grid; grid-template-columns: 9ch 64px 1fr auto; column-gap: 0; align-items: baseline; min-height: 46px; padding: 11px 0; border-top: 1px solid var(--rule); }
 .talks .tk-year + .tk-row { border-top: 2px solid var(--ink); }
 .talks .tk-row .tk-date, .talks .tk-row .tk-kind, .talks .tk-row .tk-event { color: var(--dim); }
-.talks .tk-row .tk-title b { margin: -1px -.5ch; padding: 1px .5ch; font-weight: 500; }
+.talks .tk-row .tk-thumb { align-self: start; width: 64px; height: 36px; margin-top: 3px; }
+.talks .tk-row .tk-thumb img { display: block; width: 64px; height: 36px; image-rendering: pixelated; }
+.talks .tk-row .tk-title { padding-left: 2ch; }
+.talks .tk-row .tk-title b { margin: -1px -.5ch; padding: 1px .5ch; font-weight: 500; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .talks .tk-row .tk-event { display: block; font-size: 13px; }
 .talks .tk-row .tk-kind { padding-left: 2ch; font-size: 13px; }
 @media (hover: hover) { .talks a.tk-row:hover .tk-title b { background: var(--ink); color: var(--bg); } }
 .talks a.tk-row:active .tk-title b, .talks a.tk-row:focus-visible .tk-title b { background: var(--ink); color: var(--bg); }
 .talks a.tk-row:focus-visible { outline: none; }
+@media (max-width: 760px) {
+  .talks .tk-pick { grid-template-columns: 1fr; gap: 18px; padding: 22px 0 26px; }
+  .talks .tk-name { margin-top: 0; }
+}
 @media (max-width: 640px) {
   .talks { padding-top: max(28px, env(safe-area-inset-top)); }
+  .talks .tk-rest { padding-top: 56px; }
   .talks .tk-year { padding-left: 0; }
-  .talks .tk-row { grid-template-columns: 1fr auto; }
-  .talks .tk-row .tk-date { grid-column: 1 / -1; font-size: 13px; line-height: 18px; }
-  .talks .tk-row .tk-kind { align-self: start; }
+  .talks .tk-row { grid-template-columns: 64px 1fr auto; }
+  .talks .tk-row .tk-date { grid-column: 2; grid-row: 1; padding-left: 18px; font-size: 13px; line-height: 18px; }
+  .talks .tk-row .tk-kind { grid-column: 3; grid-row: 1; line-height: 18px; }
+  .talks .tk-row .tk-thumb { grid-column: 1; grid-row: 1 / span 2; }
+  .talks .tk-row .tk-title { grid-column: 2 / -1; grid-row: 2; }
 }

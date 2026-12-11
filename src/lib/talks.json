@@ -5,7 +5,14 @@
     "date": "2026-11-09",
     "place": "New York, NY (Variant)",
     "kind": "talk",
-    "url": "https://newcollectives.org/presentations/2026-11-09/dmarz/"
+    "url": "https://newcollectives.org/presentations/2026-11-09/dmarz/",
+    "pick": 3,
+    "img": "/talks/mechanism-design.jpg",
+    "mins": 24,
+    "slides": "https://mech-design-lessons-9605767100.vercel.app/",
+    "note": "Stories from Ethereum's markets, each with the lesson it left: the node API that showed everyone's pending trades, gas wars, MEV-geth, relay spam, a validator who took a 2 ETH slashing to make millions. I'm not a formal mechanism designer, so this is what happened in production, and it ends on what that means for swarms of AI agents.",
+    "w": 1280,
+    "h": 720
   },
   {
     "title": "From Hardware to Harness",
@@ -13,7 +20,8 @@
     "date": "2026-07-31",
     "place": "San Francisco, CA",
     "kind": "talk",
-    "url": "https://youtu.be/idWfzo9E87Q"
+    "url": "https://youtu.be/idWfzo9E87Q",
+    "thumb": "/talks/t/idWfzo9E87Q.png"
   },
   {
     "title": "Anonymous Communication: Use Case Survey",
@@ -21,7 +29,8 @@
     "date": "2026-07-29",
     "place": "Palo Alto, CA",
     "kind": "talk",
-    "url": "https://youtu.be/76dCjX4OSCo"
+    "url": "https://youtu.be/76dCjX4OSCo",
+    "thumb": "/talks/t/76dCjX4OSCo.png"
   },
   {
     "title": "MEV and the Limits of L2 Scaling",
@@ -29,7 +38,8 @@
     "date": "2026-02-19",
     "place": "Denver, CO",
     "kind": "talk",
-    "url": "https://www.youtube.com/watch?v=PLPAkdvKq4E"
+    "url": "https://www.youtube.com/watch?v=PLPAkdvKq4E",
+    "thumb": "/talks/t/PLPAkdvKq4E.png"
   },
   {
     "title": "Production Distributed Block Building Measurements",
@@ -37,7 +47,8 @@
     "date": "2025-08-04",
     "place": "Berkeley, CA",
     "kind": "talk",
-    "url": "https://youtu.be/T6mBqhHLu_U"
+    "url": "https://youtu.be/T6mBqhHLu_U",
+    "thumb": "/talks/t/T6mBqhHLu_U.png"
   },
   {
     "title": "AI automation experimentation for TG and Github",
@@ -45,7 +56,8 @@
     "date": "2025-03",
     "place": "online",
     "kind": "talk",
-    "url": "https://www.youtube.com/watch?v=aCVbilFP8NE"
+    "url": "https://www.youtube.com/watch?v=aCVbilFP8NE",
+    "thumb": "/talks/t/aCVbilFP8NE.png"
   },
   {
     "title": "Privacy + Security for Data Sovereignty",
@@ -53,7 +65,8 @@
     "date": "2025-02-28",
     "place": "Denver, CO (blanc)",
     "kind": "panel",
-    "url": "https://www.youtube.com/watch?v=8U2xdyPon_0"
+    "url": "https://www.youtube.com/watch?v=8U2xdyPon_0",
+    "thumb": "/talks/t/8U2xdyPon_0.png"
   },
   {
     "title": "Supercharging the Superchain with Rollup Boost",
@@ -69,7 +82,8 @@
     "date": "2025-02-07",
     "place": "online (ETHGlobal livestream)",
     "kind": "panel",
-    "url": "https://www.youtube.com/watch?v=LfrFtXhVUuw"
+    "url": "https://www.youtube.com/watch?v=LfrFtXhVUuw",
+    "thumb": "/talks/t/LfrFtXhVUuw.png"
   },
   {
     "title": "Directions in L2 MEV Minimization",
@@ -77,7 +91,13 @@
     "date": "2024-12",
     "place": "New York, NY (Columbia University)",
     "kind": "talk",
-    "url": "https://youtu.be/GxkQb46__cU?t=2038"
+    "url": "https://youtu.be/GxkQb46__cU?t=2038",
+    "pick": 1,
+    "img": "/talks/cce-l2-mev.jpg",
+    "mins": 24,
+    "note": "A map of what L2s can do about MEV, sorted by which part of the block space auction each idea changes: who gets the space, who gets paid, who runs the auction, and why anyone should trust it. Base is the worked example: with no auction to bid in, searchers spam, and more than half its block space had gone to reverted transactions.",
+    "w": 1234,
+    "h": 694
   },
   {
     "title": "Realizing the Rollup Centric Roadmap with Rollup-Boost",
@@ -85,7 +105,13 @@
     "date": "2024-11-13",
     "place": "Bangkok, Thailand (Stage 1)",
     "kind": "talk",
-    "url": "https://www.youtube.com/watch?v=IYZiYFzIzKc"
+    "url": "https://www.youtube.com/watch?v=IYZiYFzIzKc",
+    "pick": 2,
+    "img": "/talks/devcon-rollup-boost.jpg",
+    "mins": 25,
+    "note": "Four years into the rollup-centric roadmap, L2s had delivered the throughput and the low fees but not the innovation: everything gets ported from L1 to L2, nothing has come back, and almost nothing moves between L2s. I lay out an L2 tech tree, four places to fix that, and Rollup-Boost, a sidecar that lets a chain change its block building without forking its stack.",
+    "w": 880,
+    "h": 460
   },
   {
     "title": "Realizing the Rollup Centric Roadmap with Rollup-Boost",
@@ -93,7 +119,8 @@
     "date": "2024-11-11",
     "place": "Bangkok, Thailand",
     "kind": "talk",
-    "url": "https://youtu.be/I85YNxWhd8U"
+    "url": "https://youtu.be/I85YNxWhd8U",
+    "thumb": "/talks/t/I85YNxWhd8U.png"
   },
   {
     "title": "TEE for Block Building & Preconfs (navigator)",
@@ -101,7 +128,8 @@
     "date": "2024-11-10",
     "place": "Bangkok, Thailand",
     "kind": "panel",
-    "url": "https://youtu.be/Ro-GrUNlUp4"
+    "url": "https://youtu.be/Ro-GrUNlUp4",
+    "thumb": "/talks/t/Ro-GrUNlUp4.png"
   },
   {
     "title": "TEE for Multi-prover",
@@ -117,7 +145,8 @@
     "date": "2024-07-13",
     "place": "Brussels, Belgium",
     "kind": "panel",
-    "url": "https://www.youtube.com/watch?v=pjG7K8a4zDM"
+    "url": "https://www.youtube.com/watch?v=pjG7K8a4zDM",
+    "thumb": "/talks/t/pjG7K8a4zDM.png"
   },
   {
     "title": "ModulariTEE: Control Your Information Flow",
@@ -125,7 +154,8 @@
     "date": "2024-07-12",
     "place": "Brussels, Belgium",
     "kind": "talk",
-    "url": "https://www.youtube.com/watch?v=SV7EKM8GXK0"
+    "url": "https://www.youtube.com/watch?v=SV7EKM8GXK0",
+    "thumb": "/talks/t/SV7EKM8GXK0.png"
   },
   {
     "title": "What application innovation can block building / solving / sequencing uniquely enable?",
@@ -133,7 +163,8 @@
     "date": "2024-07-12",
     "place": "Brussels, Belgium",
     "kind": "panel",
-    "url": "https://www.youtube.com/watch?v=JDHuTXLmMDA"
+    "url": "https://www.youtube.com/watch?v=JDHuTXLmMDA",
+    "thumb": "/talks/t/JDHuTXLmMDA.png"
   },
   {
     "title": "Interop: A Block Builders Perspective",
@@ -149,7 +180,8 @@
     "date": "2024-07-07",
     "place": "Brussels, Belgium",
     "kind": "talk",
-    "url": "https://www.youtube.com/watch?v=ejiXNSgFQCg"
+    "url": "https://www.youtube.com/watch?v=ejiXNSgFQCg",
+    "thumb": "/talks/t/ejiXNSgFQCg.png"
   },
   {
     "title": "Flashwares V: What do MEV apps want from TEEs anyway?",
@@ -157,7 +189,8 @@
     "date": "2024-06-25",
     "place": "online",
     "kind": "workshop",
-    "url": "https://www.youtube.com/watch?v=djZf2RIWtes"
+    "url": "https://www.youtube.com/watch?v=djZf2RIWtes",
+    "thumb": "/talks/t/djZf2RIWtes.png"
   },
   {
     "title": "SUAVE: a Big Node Framework?",
@@ -165,7 +198,8 @@
     "date": "2024-03-12",
     "place": "London, UK",
     "kind": "talk",
-    "url": "https://youtu.be/n-cCs5gsWp4"
+    "url": "https://youtu.be/n-cCs5gsWp4",
+    "thumb": "/talks/t/n-cCs5gsWp4.png"
   },
   {
     "title": "SUAVE Workshop",
@@ -173,7 +207,8 @@
     "date": "2023-11-17",
     "place": "Istanbul, Turkey",
     "kind": "workshop",
-    "url": "https://www.youtube.com/watch?v=JsRqXjQHkyQ"
+    "url": "https://www.youtube.com/watch?v=JsRqXjQHkyQ",
+    "thumb": "/talks/t/JsRqXjQHkyQ.png"
   },
   {
     "title": "SUAVE and SUAPPS",
@@ -197,7 +232,8 @@
     "date": "2023-11-14",
     "place": "Istanbul, Turkey",
     "kind": "talk",
-    "url": "https://www.youtube.com/watch?v=Q0GNVSl9YZg"
+    "url": "https://www.youtube.com/watch?v=Q0GNVSl9YZg",
+    "thumb": "/talks/t/Q0GNVSl9YZg.png"
   },
   {
     "title": "PBS Expansion Pack: Land of L2s",
@@ -205,7 +241,8 @@
     "date": "2023-11-12",
     "place": "Istanbul, Turkey",
     "kind": "talk",
-    "url": "https://youtu.be/Gi3zqrv_hHk"
+    "url": "https://youtu.be/Gi3zqrv_hHk",
+    "thumb": "/talks/t/Gi3zqrv_hHk.png"
   },
   {
     "title": "How to Build a Block",
@@ -221,7 +258,8 @@
     "date": "2023-08-27",
     "place": "Menlo Park, CA",
     "kind": "talk",
-    "url": "https://www.youtube.com/watch?v=DIvHVvjwhAs"
+    "url": "https://www.youtube.com/watch?v=DIvHVvjwhAs",
+    "thumb": "/talks/t/DIvHVvjwhAs.png"
   },
   {
     "title": "Wallet-Boost",
@@ -229,6 +267,7 @@
     "date": "2023-03-04",
     "place": "Denver, CO",
     "kind": "talk",
-    "url": "https://youtu.be/FK6BCn9oSpY"
+    "url": "https://youtu.be/FK6BCn9oSpY",
+    "thumb": "/talks/t/FK6BCn9oSpY.png"
   }
 ]
