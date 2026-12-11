@@ -97,16 +97,5 @@
     "role": "host",
     "with": "Flashbots",
     "url": "https://luma.com/noconsensus"
-  },
-  {
-    "title": "FTF Virtual After Party: Interop the World with OAUTH3",
-    "kind": "after party",
-    "date": "2025-04-22",
-    "end": null,
-    "time": "20:15",
-    "place": "online",
-    "role": "host",
-    "with": null,
-    "url": "https://luma.com/cnkuokby"
   }
 ]
