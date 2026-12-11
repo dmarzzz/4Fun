@@ -1,0 +1,101 @@
+[
+  {
+    "title": "LOCALHOST",
+    "kind": "hackathon",
+    "date": "2027-01",
+    "end": null,
+    "time": null,
+    "place": "New York, NY",
+    "role": "host",
+    "with": null,
+    "url": "https://localhostai.nyc"
+  },
+  {
+    "title": "Adversarial Systems in AI: Lessons from Crypto",
+    "kind": null,
+    "date": "2026-11-09",
+    "end": null,
+    "time": null,
+    "place": "New York, NY",
+    "role": "going",
+    "with": "New Collectives, Variant",
+    "url": "https://newcollectives.org/presentations/2026-11-09/dmarz/"
+  },
+  {
+    "title": "LOCALHOST NYC: Sovereign AI Hackathon",
+    "kind": "hackathon",
+    "date": "2026-11-07",
+    "end": null,
+    "time": "09:00",
+    "place": "The School, Brooklyn, NY",
+    "role": "host",
+    "with": null,
+    "url": "https://localhostai.nyc/winners"
+  },
+  {
+    "title": "Brooklyn Local AI Meetup #2",
+    "kind": "meetup",
+    "date": "2026-09-05",
+    "end": null,
+    "time": "14:00",
+    "place": "The School, Brooklyn, NY",
+    "role": "host",
+    "with": null,
+    "url": "https://luma.com/3cq4cf6j"
+  },
+  {
+    "title": "Agentic MEV Day [SBC]",
+    "kind": "day of talks",
+    "date": "2026-07-31",
+    "end": null,
+    "time": "11:00",
+    "place": "San Francisco, CA",
+    "role": "host",
+    "with": "Flashbots, Hack VC",
+    "url": "https://luma.com/agenticmev"
+  },
+  {
+    "title": "Anonymity Salon",
+    "kind": "salon",
+    "date": "2026-07-29",
+    "end": null,
+    "time": "17:00",
+    "place": "Palo Alto, CA",
+    "role": "host",
+    "with": "Flashbots",
+    "url": "https://luma.com/flashbots-hrhs"
+  },
+  {
+    "title": "Local AI Meetup",
+    "kind": "meetup",
+    "date": "2026-04-09",
+    "end": null,
+    "time": "18:00",
+    "place": "The School, Brooklyn, NY",
+    "role": "host",
+    "with": null,
+    "url": "https://luma.com/50ig8i6g"
+  },
+  {
+    "title": "ETHDenver 2026",
+    "kind": null,
+    "date": "2026-02-19",
+    "end": null,
+    "time": null,
+    "place": "Denver, CO",
+    "role": "going",
+    "with": null,
+    "url": null
+  },
+  {
+    "title": "NoConsensus.wtf 2025 @ SBC",
+    "kind": null,
+    "date": "2025-08-04",
+    "end": null,
+    "time": "17:30",
+    "place": "Berkeley, CA",
+    "role": "host",
+    "with": "Flashbots",
+    "url": "https://luma.com/noconsensus"
+  }
+]
