@@ -1,0 +1,41 @@
+/* The talks list (page.tsx). Scoped to .talks. Same ground and face as the home page. */
+html:has(.talks) { background: #03050a; }
+.talks {
+  --bg: #03050a;
+  --ink: #e8eaed;
+  --dim: #7f8896;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 80px max(24px, env(safe-area-inset-right)) calc(110px + env(safe-area-inset-bottom)) max(clamp(28px, 9vw, 130px), env(safe-area-inset-left));
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 22px;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+.talks a { color: inherit; text-decoration: none; }
+.talks .tk-crumb { margin: 0; padding-bottom: 36px; color: var(--dim); }
+.talks .tk-crumb a { display: inline-block; padding: 12px 0; }
+@media (hover: hover) { .talks .tk-crumb a:hover { color: var(--ink); } }
+.talks .tk-crumb a:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+.talks .tk-list { display: block; min-height: 0; max-width: 78ch; }
+.talks .tk-year { margin: 0; padding: 34px 0 10px 9ch; color: var(--dim); font-size: inherit; font-weight: 400; }
+.talks .tk-row { display: grid; grid-template-columns: 9ch 1fr auto; align-items: baseline; min-height: 46px; padding: 11px 0; border-top: 1px solid color-mix(in srgb, var(--dim) 45%, transparent); }
+.talks .tk-year + .tk-row { border-top: 2px solid var(--ink); }
+.talks .tk-row .tk-date, .talks .tk-row .tk-kind, .talks .tk-row .tk-event { color: var(--dim); }
+.talks .tk-row .tk-title b { margin: -1px -.5ch; padding: 1px .5ch; font-weight: 500; }
+.talks .tk-row .tk-event { display: block; font-size: 13px; }
+.talks .tk-row .tk-kind { padding-left: 2ch; font-size: 13px; }
+@media (hover: hover) { .talks a.tk-row:hover .tk-title b { background: var(--ink); color: var(--bg); } }
+.talks a.tk-row:active .tk-title b, .talks a.tk-row:focus-visible .tk-title b { background: var(--ink); color: var(--bg); }
+.talks a.tk-row:focus-visible { outline: none; }
+@media (max-width: 640px) {
+  .talks { padding-top: max(28px, env(safe-area-inset-top)); }
+  .talks .tk-year { padding-left: 0; }
+  .talks .tk-row { grid-template-columns: 1fr auto; }
+  .talks .tk-row .tk-date { grid-column: 1 / -1; font-size: 13px; line-height: 18px; }
+  .talks .tk-row .tk-kind { align-self: start; }
+}
