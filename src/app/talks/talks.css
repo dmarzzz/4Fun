@@ -27,11 +27,15 @@ html:has(.talks) { background: #03050a; }
 .talks .tk-rest { padding-top: 84px; }
 .talks .tk-aside { margin: 0; max-width: 60ch; color: var(--dim); }
 
-/* the three to start with: a frame of the talk, then what it covers */
+/* the three to start with: a frame of the talk in black and white (its colour comes back under the
+   pointer) with the venue's mark on it, then what it covers */
 .talks .tk-pick { display: grid; grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); gap: 4ch; align-items: start; padding: 26px 0 30px; border-top: 1px solid var(--rule); }
 .talks .tk-head + .tk-pick { border-top: 2px solid var(--ink); }
-.talks .tk-shot { display: block; border: 1px solid var(--rule); background: #000; }
-.talks .tk-shot img { display: block; width: 100%; height: auto; }
+.talks .tk-shot { position: relative; display: block; overflow: hidden; border: 1px solid var(--rule); background: #000; }
+.talks .tk-shot .tk-frame { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.08); transition: filter .35s ease-out; }
+.talks .tk-shot::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(to top, rgb(3 5 10 / .92), rgb(3 5 10 / .55) 45%, transparent); pointer-events: none; }
+.talks .tk-venue { position: absolute; z-index: 1; left: 5%; right: 5%; bottom: 7%; color: var(--ink); font-size: 15px; line-height: 20px; font-weight: 500; }
+.talks .tk-venue img { display: block; height: auto; }
 .talks .tk-name { margin: -3px 0 0; font-size: 19px; line-height: 26px; font-weight: 500; text-wrap: balance; }
 .talks .tk-name a { display: inline-block; margin: -9px 0; padding: 9px 0; }
 .talks .tk-name b, .talks .tk-links b { margin: -1px -.5ch; padding: 1px .5ch; font-weight: 500; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
@@ -43,6 +47,7 @@ html:has(.talks) { background: #03050a; }
 .talks .tk-links b { font-weight: 400; text-decoration: underline; text-decoration-color: var(--dim); text-underline-offset: 4px; }
 @media (hover: hover) {
   .talks .tk-shot:hover, .talks .tk-pick:has(.tk-name a:hover) .tk-shot { border-color: var(--ink); }
+  .talks .tk-shot:hover .tk-frame, .talks .tk-pick:has(.tk-name a:hover) .tk-frame { filter: none; }
   .talks .tk-name a:hover b, .talks .tk-pick:has(.tk-shot:hover) .tk-name b, .talks .tk-links a:hover b { background: var(--ink); color: var(--bg); text-decoration-color: transparent; }
 }
 .talks .tk-name a:active b, .talks .tk-name a:focus-visible b, .talks .tk-links a:active b, .talks .tk-links a:focus-visible b { background: var(--ink); color: var(--bg); text-decoration-color: transparent; }
@@ -76,3 +81,4 @@ html:has(.talks) { background: #03050a; }
   .talks .tk-row .tk-thumb { grid-column: 1; grid-row: 1 / span 2; }
   .talks .tk-row .tk-title { grid-column: 2 / -1; grid-row: 2; }
 }
+@media (prefers-reduced-motion: reduce) { .talks .tk-shot .tk-frame { transition: none; } }

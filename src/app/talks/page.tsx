@@ -4,8 +4,10 @@ import talks from "../../lib/talks.json"
 import "./talks.css"
 
 // The talks page, from src/lib/talks.json (title, event, date, place, kind, url).
-// A talk with "pick" (1, 2, 3) is shown first, in that order, with a frame of the talk ("img", "w", "h"),
-// its length ("mins"), a note on what it covers ("note") and a link to the slides ("slides").
+// A talk with "pick" (1, 2, 3) is shown first, in that order, with a frame of the talk ("img",
+// "w", "h"), where it was given stamped on the frame ("venue", and its mark "logo", "lw", "lh"
+// when there is one), its length ("mins"), a note on what it covers ("note") and a link to the
+// slides ("slides").
 // Every other talk is a row in the list below, newest first, with a small mosaic of the video
 // ("thumb", written by scripts/talk-thumbs.py).
 
@@ -26,6 +28,10 @@ type Talk = {
   img?: string
   w?: number
   h?: number
+  venue?: string
+  logo?: string
+  lw?: number
+  lh?: number
   mins?: number
   note?: string
   slides?: string
@@ -51,9 +57,20 @@ function Pick({ t }: { t: Talk }) {
   return (
     <article className="tk-pick">
       {t.img && t.url && (
-        <a className="tk-shot" href={t.url} {...out} tabIndex={-1} aria-hidden="true">
+        <a className="tk-shot" href={t.url} {...out} tabIndex={-1}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={t.img} alt="" width={t.w} height={t.h} />
+          <img className="tk-frame" src={t.img} alt="" width={t.w} height={t.h} />
+          {t.venue && (
+            <span className="tk-venue">
+              {t.logo && t.lw && t.lh ? (
+                // the mark's width follows its shape, so a long wordmark and a compact one weigh the same
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={t.logo} alt={t.venue} width={t.lw} height={t.lh} style={{ width: `${Math.round(27 * Math.sqrt(t.lw / t.lh))}%` }} />
+              ) : (
+                t.venue
+              )}
+            </span>
+          )}
         </a>
       )}
       <div className="tk-body">
