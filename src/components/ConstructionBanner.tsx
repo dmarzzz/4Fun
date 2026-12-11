@@ -17,6 +17,7 @@
 // something under the plate clears it too.
 
 import { useEffect, useRef } from "react"
+import { usePathname } from "next/navigation"
 import { Electrolize } from "next/font/google"
 import "./ConstructionBanner.css"
 
@@ -104,7 +105,15 @@ function rrect(c: CanvasRenderingContext2D, x: number, y: number, w: number, h: 
   c.closePath()
 }
 
+// The home page and the talks list are finished, so the plate stays off them.
+const FINISHED = ["/", "/talks"]
+
 export function ConstructionBanner() {
+  const path = usePathname()
+  return path && FINISHED.includes(path) ? null : <Plate />
+}
+
+function Plate() {
   const hostRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const nameRef = useRef<HTMLParagraphElement>(null)

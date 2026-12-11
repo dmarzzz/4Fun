@@ -1,0 +1,67 @@
+/* The home page (HomeTree.tsx). Everything is scoped to .home so no other route picks it up. */
+html:has(.home) { background: #03050a; }
+.home {
+  --bg: #03050a;
+  --ink: #e8eaed;
+  --rule: color-mix(in srgb, var(--ink) 62%, transparent);
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+.home .hm-field { position: fixed; image-rendering: crisp-edges; image-rendering: pixelated; }
+.home main {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  pointer-events: none;
+}
+.home main > * { pointer-events: auto; }
+
+/* the tree */
+.home .hm-tree { --row: 1.82em; --mid: .91em; font-weight: 500; font-size: clamp(19px, 1.8vw, 26px); line-height: 1.2; }
+.home .hm-tree ul { list-style: none; margin: 0; padding: 0; }
+.home .hm-tree > ul { margin-left: .55em; }
+.home .hm-tree li { position: relative; padding-left: 1.3em; border-left: 1px solid var(--rule); }
+.home .hm-tree li::before { content: ""; position: absolute; left: 0; top: var(--mid); width: 1em; border-top: 1px solid var(--rule); }
+.home .hm-tree li:last-child { border-left-color: transparent; }
+.home .hm-tree li:last-child::after { content: ""; position: absolute; left: -1px; top: 0; height: var(--mid); border-left: 1px solid var(--rule); }
+.home .hm-tree a { display: inline-flex; align-items: center; min-height: var(--row); color: inherit; text-decoration: none; }
+.home .hm-tree a:focus-visible { outline: none; }
+.home .hm-tree b { display: inline-flex; align-items: center; gap: .5em; padding: .1em .42em .1em .3em; font-weight: inherit; }
+.home .hm-tree .hm-ic { display: block; flex: none; width: 16px; height: 16px; max-width: none; image-rendering: pixelated; }
+.home .hm-tree .hm-mark { display: block; flex: none; width: 1em; height: 1em; fill: currentColor; }
+.home .hm-tree .hm-kids { font-size: max(14px, .7em); }
+.home .hm-tree .hm-kids b { gap: .6em; }
+.home .hm-tree .hm-root { display: flex; align-items: center; gap: .45em; min-height: var(--row); }
+.home .hm-tree .hm-cube { display: block; flex: none; width: 1.15em; height: 1.15em; mix-blend-mode: screen; }
+
+/* the row you are on becomes a tag, the way a terminal selects a line */
+@media (hover: hover) { .home .hm-tree a:hover b { background: var(--ink); color: var(--bg); } }
+.home .hm-tree a:focus-visible b,
+.home .hm-tree a:active b { background: var(--ink); color: var(--bg); }
+
+/* thumbs get 44 px rows */
+@media (pointer: coarse), (max-width: 700px) {
+  .home .hm-tree, .home .hm-tree .hm-kids { --row: 44px; --mid: 22px; }
+  .home .hm-tree a { min-width: 44px; }
+}
+/* a phone on its side: the links out sit on one line */
+@media (max-height: 500px) {
+  .home .hm-tree .hm-kids { display: flex; flex-wrap: wrap; }
+  .home .hm-tree .hm-kids li { border-left-color: transparent; padding-left: .9em; }
+  .home .hm-tree .hm-kids li::before { width: .6em; }
+  .home .hm-tree .hm-kids li::after { content: none; }
+  .home .hm-tree .hm-kids li:first-child { padding-left: 1.3em; }
+  .home .hm-tree .hm-kids li:first-child::before { width: 1em; }
+  .home .hm-tree .hm-kids li:first-child::after { content: ""; position: absolute; left: -1px; top: 0; height: var(--mid); border-left: 1px solid var(--rule); }
+}

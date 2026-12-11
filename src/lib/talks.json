@@ -1,0 +1,234 @@
+[
+  {
+    "title": "Lessons from Mechanism Design in Adversarial Conditions",
+    "event": "Adversarial Systems in AI: Lessons from Crypto (New Collectives x Variant)",
+    "date": "2026-11-09",
+    "place": "New York, NY (Variant)",
+    "kind": "talk",
+    "url": "https://newcollectives.org/presentations/2026-11-09/dmarz/"
+  },
+  {
+    "title": "From Hardware to Harness",
+    "event": "Agentic MEV Day [SBC] / agentic mev .wtf (Flashbots x Hack VC)",
+    "date": "2026-07-31",
+    "place": "San Francisco, CA",
+    "kind": "talk",
+    "url": "https://youtu.be/idWfzo9E87Q"
+  },
+  {
+    "title": "Anonymous Communication: Use Case Survey",
+    "event": "Anonymity Salon at SBC 2026 (Flashbots)",
+    "date": "2026-07-29",
+    "place": "Palo Alto, CA",
+    "kind": "talk",
+    "url": "https://youtu.be/76dCjX4OSCo"
+  },
+  {
+    "title": "MEV and the Limits of L2 Scaling",
+    "event": "ETHDenver 2026",
+    "date": "2026-02-19",
+    "place": "Denver, CO",
+    "kind": "talk",
+    "url": "https://www.youtube.com/watch?v=PLPAkdvKq4E"
+  },
+  {
+    "title": "Production Distributed Block Building Measurements",
+    "event": "NoConsensus.wtf 2025 @ SBC (Flashbots)",
+    "date": "2025-08-04",
+    "place": "Berkeley, CA",
+    "kind": "talk",
+    "url": "https://youtu.be/T6mBqhHLu_U"
+  },
+  {
+    "title": "AI automation experimentation for TG and Github",
+    "event": "Flashbots L2 Demo Day (inaugural)",
+    "date": "2025-03",
+    "place": "online",
+    "kind": "talk",
+    "url": "https://www.youtube.com/watch?v=aCVbilFP8NE"
+  },
+  {
+    "title": "Privacy + Security for Data Sovereignty",
+    "event": "AI Data Summit (Vana), ETHDenver week",
+    "date": "2025-02-28",
+    "place": "Denver, CO (blanc)",
+    "kind": "panel",
+    "url": "https://www.youtube.com/watch?v=8U2xdyPon_0"
+  },
+  {
+    "title": "Supercharging the Superchain with Rollup Boost",
+    "event": "Superchain Space Denver (Optimism), ETHDenver week",
+    "date": "2025-02-25",
+    "place": "Denver, CO",
+    "kind": "talk",
+    "url": null
+  },
+  {
+    "title": "Infra For Agentic Apps (moderator)",
+    "event": "Agentic Ethereum 2025 Summit (ETHGlobal)",
+    "date": "2025-02-07",
+    "place": "online (ETHGlobal livestream)",
+    "kind": "panel",
+    "url": "https://www.youtube.com/watch?v=LfrFtXhVUuw"
+  },
+  {
+    "title": "Directions in L2 MEV Minimization",
+    "event": "Columbia CryptoEconomics (CCE) Workshop 2024",
+    "date": "2024-12",
+    "place": "New York, NY (Columbia University)",
+    "kind": "talk",
+    "url": "https://youtu.be/GxkQb46__cU?t=2038"
+  },
+  {
+    "title": "Realizing the Rollup Centric Roadmap with Rollup-Boost",
+    "event": "Devcon 7 SEA",
+    "date": "2024-11-13",
+    "place": "Bangkok, Thailand (Stage 1)",
+    "kind": "talk",
+    "url": "https://www.youtube.com/watch?v=IYZiYFzIzKc"
+  },
+  {
+    "title": "Realizing the Rollup Centric Roadmap with Rollup-Boost",
+    "event": "UniDay at Devcon (Uniswap Foundation, Unichain, Flashbots)",
+    "date": "2024-11-11",
+    "place": "Bangkok, Thailand",
+    "kind": "talk",
+    "url": "https://youtu.be/I85YNxWhd8U"
+  },
+  {
+    "title": "TEE for Block Building & Preconfs (navigator)",
+    "event": "TEE.salon Bangkok Edition (Flashbots), Devcon week",
+    "date": "2024-11-10",
+    "place": "Bangkok, Thailand",
+    "kind": "panel",
+    "url": "https://youtu.be/Ro-GrUNlUp4"
+  },
+  {
+    "title": "TEE for Multi-prover",
+    "event": "TEE.salon Bangkok Edition (Flashbots), Devcon week",
+    "date": "2024-11-10",
+    "place": "Bangkok, Thailand",
+    "kind": "panel",
+    "url": null
+  },
+  {
+    "title": "Dark Pools in Traditional Finance Panel",
+    "event": "DarkPool.design Researchathon / DarkPool.Salon (Flashbots, PropellerHeads, Uniswap Foundation), EthCC week",
+    "date": "2024-07-13",
+    "place": "Brussels, Belgium",
+    "kind": "panel",
+    "url": "https://www.youtube.com/watch?v=pjG7K8a4zDM"
+  },
+  {
+    "title": "ModulariTEE: Control Your Information Flow",
+    "event": "Metagame.day @ Modular Summit 3.0",
+    "date": "2024-07-12",
+    "place": "Brussels, Belgium",
+    "kind": "talk",
+    "url": "https://www.youtube.com/watch?v=SV7EKM8GXK0"
+  },
+  {
+    "title": "What application innovation can block building / solving / sequencing uniquely enable?",
+    "event": "Metagame.day @ Modular Summit 3.0",
+    "date": "2024-07-12",
+    "place": "Brussels, Belgium",
+    "kind": "panel",
+    "url": "https://www.youtube.com/watch?v=JDHuTXLmMDA"
+  },
+  {
+    "title": "Interop: A Block Builders Perspective",
+    "event": "Optimistic Gathering 2024, EthCC week",
+    "date": "2024-07-09",
+    "place": "Brussels, Belgium (The EGG)",
+    "kind": "talk",
+    "url": null
+  },
+  {
+    "title": "Sequencer preconfs with TEEs",
+    "event": "Sequencing x CAKE day, EthCC Brussels (Frontier Research, Espresso Systems, OneBalance)",
+    "date": "2024-07-07",
+    "place": "Brussels, Belgium",
+    "kind": "talk",
+    "url": "https://www.youtube.com/watch?v=ejiXNSgFQCg"
+  },
+  {
+    "title": "Flashwares V: What do MEV apps want from TEEs anyway?",
+    "event": "Flashwares (Flashbots livestream series)",
+    "date": "2024-06-25",
+    "place": "online",
+    "kind": "workshop",
+    "url": "https://www.youtube.com/watch?v=djZf2RIWtes"
+  },
+  {
+    "title": "SUAVE: a Big Node Framework?",
+    "event": "MEV.market (Flashbots x Nethermind)",
+    "date": "2024-03-12",
+    "place": "London, UK",
+    "kind": "talk",
+    "url": "https://youtu.be/n-cCs5gsWp4"
+  },
+  {
+    "title": "SUAVE Workshop",
+    "event": "ETHGlobal Istanbul",
+    "date": "2023-11-17",
+    "place": "Istanbul, Turkey",
+    "kind": "workshop",
+    "url": "https://www.youtube.com/watch?v=JsRqXjQHkyQ"
+  },
+  {
+    "title": "SUAVE and SUAPPS",
+    "event": "Devconnect Istanbul",
+    "date": "2023-11-15",
+    "place": "Istanbul, Turkey (Devconnect coworking space)",
+    "kind": "workshop",
+    "url": null
+  },
+  {
+    "title": "SUAVE & SUAPPs - Decentralize your MEV application",
+    "event": "Nethermind Summit Istanbul, Devconnect week",
+    "date": "2023-11-15",
+    "place": "Istanbul, Turkey (Workinton)",
+    "kind": "talk",
+    "url": null
+  },
+  {
+    "title": "MEVM: Private EVM Computation for MEV",
+    "event": "EVM Summit, Devconnect Istanbul",
+    "date": "2023-11-14",
+    "place": "Istanbul, Turkey",
+    "kind": "talk",
+    "url": "https://www.youtube.com/watch?v=Q0GNVSl9YZg"
+  },
+  {
+    "title": "PBS Expansion Pack: Land of L2s",
+    "event": "Research Day: Infra Frontiers for Modular (SevenX Ventures), Devconnect week",
+    "date": "2023-11-12",
+    "place": "Istanbul, Turkey",
+    "kind": "talk",
+    "url": "https://youtu.be/Gi3zqrv_hHk"
+  },
+  {
+    "title": "How to Build a Block",
+    "event": "Permissionless II (Blockworks)",
+    "date": "2023-09-11",
+    "place": "Austin, TX",
+    "kind": "panel",
+    "url": "https://blockworks.com/event/permissionless-2023/recordings?room=38041&session=514065"
+  },
+  {
+    "title": "Intents, Suave, and Off-Chain Auction Infrastructure",
+    "event": "MEV Day, Intent-Based Nitro Hackerhouse @ SBC (SevenX Ventures)",
+    "date": "2023-08-27",
+    "place": "Menlo Park, CA",
+    "kind": "talk",
+    "url": "https://www.youtube.com/watch?v=DIvHVvjwhAs"
+  },
+  {
+    "title": "Wallet-Boost",
+    "event": "MEV [re]search-athon at ETHDenver 2023 (Flashbots)",
+    "date": "2023-03-04",
+    "place": "Denver, CO",
+    "kind": "talk",
+    "url": "https://youtu.be/FK6BCn9oSpY"
+  }
+]
