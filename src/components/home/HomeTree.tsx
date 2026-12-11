@@ -1,8 +1,7 @@
 "use client"
 
-// The home page: the dmarz/ folder tree over a flight through tumbling blocks (tumble.ts). Each folder carries the
-// favicon of the page it opens (public/nav, drawn by the favicon system at 16 and 32 px); each link out carries
-// its company's mark. To add an entry, add it to PAGES or OUT.
+// The home page: the dmarz/ folder tree over a flight through tumbling blocks (tumble.ts). Folders are plain names;
+// each link out carries its company's mark. To add an entry, add it to PAGES or OUT.
 
 import { useEffect, useRef } from "react"
 import Link from "next/link"
@@ -24,11 +23,6 @@ const PAGES = [
   { name: "visual", href: "https://visual.dmarz.xyz" },
   { name: "talks", href: "/talks" },
 ]
-
-function Favicon({ name }: { name: string }) {
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img className="hm-ic" src={`/nav/${name}-16.png`} srcSet={`/nav/${name}-32.png 2x`} width={16} height={16} alt="" />
-}
 
 function Mark({ name }: { name: string }) {
   return (
@@ -68,17 +62,11 @@ export function HomeTree() {
               <li key={p.name}>
                 {p.href.startsWith("/") ? (
                   <Link href={p.href}>
-                    <b>
-                      <Favicon name={p.name} />
-                      {p.name}/
-                    </b>
+                    <b>{p.name}/</b>
                   </Link>
                 ) : (
                   <a href={p.href}>
-                    <b>
-                      <Favicon name={p.name} />
-                      {p.name}/
-                    </b>
+                    <b>{p.name}/</b>
                   </a>
                 )}
                 {p.kids && (

@@ -37,8 +37,7 @@ html:has(.home) { background: #03050a; }
 .home .hm-tree li:last-child::after { content: ""; position: absolute; left: -1px; top: 0; height: var(--mid); border-left: 1px solid var(--rule); }
 .home .hm-tree a { display: inline-flex; align-items: center; min-height: var(--row); color: inherit; text-decoration: none; }
 .home .hm-tree a:focus-visible { outline: none; }
-.home .hm-tree b { display: inline-flex; align-items: center; gap: .5em; padding: .1em .42em .1em .3em; font-weight: inherit; }
-.home .hm-tree .hm-ic { display: block; flex: none; width: 16px; height: 16px; max-width: none; image-rendering: pixelated; }
+.home .hm-tree b { display: inline-flex; align-items: center; gap: .5em; padding: .1em .42em; font-weight: inherit; }
 .home .hm-tree .hm-mark { display: block; flex: none; width: 1em; height: 1em; fill: currentColor; }
 .home .hm-tree .hm-kids { font-size: max(14px, .7em); }
 .home .hm-tree .hm-kids b { gap: .6em; }
