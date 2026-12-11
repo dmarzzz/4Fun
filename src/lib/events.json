@@ -59,7 +59,7 @@
     "kind": "salon",
     "date": "2026-07-29",
     "end": null,
-    "time": "17:30",
+    "time": "17:00",
     "place": "Palo Alto, CA",
     "role": "host",
     "with": "Flashbots",
@@ -88,6 +88,17 @@
     "url": null
   },
   {
+    "title": "NoConsensus.wtf 2025 @ SBC",
+    "kind": null,
+    "date": "2025-08-04",
+    "end": null,
+    "time": "17:30",
+    "place": "Berkeley, CA",
+    "role": "host",
+    "with": "Flashbots",
+    "url": "https://luma.com/noconsensus"
+  },
+  {
     "title": "FTF Virtual After Party: Interop the World with OAUTH3",
     "kind": "after party",
     "date": "2025-04-22",
@@ -97,16 +108,5 @@
     "role": "host",
     "with": null,
     "url": "https://luma.com/cnkuokby"
-  },
-  {
-    "title": "Flashbots Crucible NYC",
-    "kind": null,
-    "date": "2024-06-11",
-    "end": "2024-06-14",
-    "time": "09:00",
-    "place": "New York, NY",
-    "role": "host",
-    "with": null,
-    "url": "https://luma.com/saku3ez1"
   }
 ]
