@@ -11,9 +11,14 @@
     "mins": 24,
     "slides": "https://mech-design-lessons-9605767100.vercel.app/",
     "note": "Stories from Ethereum's markets, each with the lesson it left: the node API that showed everyone's pending trades, gas wars, MEV-geth, relay spam, a validator who took a 2 ETH slashing to make millions. I'm not a formal mechanism designer, so this is what happened in production, and it ends on what that means for swarms of AI agents.",
-    "w": 960,
-    "h": 540,
-    "venue": "New Collectives x Variant"
+    "w": 800,
+    "h": 450,
+    "venue": "New Collectives x Variant",
+    "strip": "/talks/mechanism-design.strip.webp",
+    "frames": 30,
+    "cols": 6,
+    "t0": 0,
+    "span": 1411
   },
   {
     "title": "From Hardware to Harness",
@@ -102,7 +107,12 @@
     "venue": "Columbia University",
     "logo": "/talks/venue/columbia.svg",
     "lw": 356.6,
-    "lh": 54.52
+    "lh": 54.52,
+    "strip": "/talks/cce-l2-mev.strip.webp",
+    "frames": 30,
+    "cols": 6,
+    "t0": 2038,
+    "span": 1417
   },
   {
     "title": "Realizing the Rollup Centric Roadmap with Rollup-Boost",
@@ -115,12 +125,17 @@
     "img": "/talks/devcon-rollup-boost.jpg",
     "mins": 25,
     "note": "Four years into the rollup-centric roadmap, L2s had delivered the throughput and the low fees but not the innovation: everything gets ported from L1 to L2, nothing has come back, and almost nothing moves between L2s. I lay out an L2 tech tree, four places to fix that, and Rollup-Boost, a sidecar that lets a chain change its block building without forking its stack.",
-    "w": 1024,
-    "h": 576,
+    "w": 992,
+    "h": 558,
     "venue": "Devcon 7",
     "logo": "/talks/venue/devcon7.svg",
     "lw": 536.18,
-    "lh": 160
+    "lh": 160,
+    "strip": "/talks/devcon-rollup-boost.strip.webp",
+    "frames": 30,
+    "cols": 6,
+    "t0": 0,
+    "span": 1504
   },
   {
     "title": "Realizing the Rollup Centric Roadmap with Rollup-Boost",

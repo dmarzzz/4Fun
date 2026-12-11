@@ -3,7 +3,7 @@
 
 For every talk in src/lib/talks.json with a YouTube link, fetches the video's
 still, shrinks it to a 32 x 18 mosaic (no face survives that) and writes
-public/talks/t/<video id>.png. The page shows it at 64 x 36 with hard pixels.
+public/talks/t/<video id>.png. The page shows it at 96 x 54 (64 x 36 on a narrow screen) with hard pixels, in grey until pointed at.
 Sets "thumb" on the talk. Run it after adding a talk. Needs Pillow.
 """
 import io
