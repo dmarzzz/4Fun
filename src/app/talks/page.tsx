@@ -16,8 +16,8 @@ import "./talks.css"
 // 16 x 9 mosaic (the same file name ending .m.png) and comes into focus. With a mouse it also scrubs: "strip" is
 // a sheet of "frames" stills, "cols" to a row, taken evenly over "span" seconds of the recording from "t0".
 //
-// Every other talk is a row under its year, newest first, with a small mosaic of the video ("thumb", written by
-// scripts/talk-thumbs.py). Only the three picks are ever shown sharp.
+// Every other talk is a row under its year, newest first, with a small grey still of the video ("thumb", written
+// by scripts/talk-thumbs.py).
 
 export const metadata = {
   title: "dmarz/talks",
@@ -216,7 +216,7 @@ export default function Talks() {
         <main className="tk-list">
           {picks.length > 0 && (
             <section className="tk-picks">
-              <h2 className="tk-head">start here</h2>
+              <h2 className="tk-head">highlights</h2>
               <div className="tk-trio">
                 {picks.map(({ t, id }) => (
                   <Pick key={id} t={t} id={id} />
@@ -225,8 +225,8 @@ export default function Talks() {
             </section>
           )}
           <section className="tk-rest">
-            <h2 className="tk-head">everything else</h2>
-            <p className="tk-aside">A lot of these I wrote up the night before, at a hacker house. Not that serious.</p>
+            <h2 className="tk-head">archive</h2>
+            <p className="tk-aside">Talks range from last-minute hacker house talks and salons to prepared talks at academic institutions.</p>
             {years.map((y) => (
               <section className="tk-yr" key={y.year}>
                 <h3 className="tk-year">{y.year}</h3>

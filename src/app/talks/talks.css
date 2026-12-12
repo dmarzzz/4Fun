@@ -1,6 +1,6 @@
 /* The talks page (page.tsx, TalksLive.tsx). Scoped to .talks, classes prefixed tk-. Same ground and face as the
    home page. The page sits on three equal columns: the three picks are one each, and in the list the first
-   column holds year, date and mosaic so every title starts on the second column's edge. */
+   column holds year, date and still so every title starts on the second column's edge. */
 html:has(.talks) { background: #03050a; }
 .talks {
   --bg: #03050a;
@@ -89,7 +89,7 @@ html:has(.talks) { background: #03050a; }
 .talks .tk-name a:active b, .talks .tk-name a:focus-visible b, .talks .tk-links a:active b, .talks .tk-links a:focus-visible b { background: var(--ink); color: var(--bg); text-decoration-color: transparent; }
 .talks .tk-name a:focus-visible, .talks .tk-links a:focus-visible { outline: none; }
 
-/* the list: year, date and mosaic in the first column, the talk across the other two */
+/* the list: year, date and still in the first column, the talk across the other two */
 .talks .tk-rest { padding-top: 96px; }
 .talks .tk-aside { margin: 0; padding: 14px 0 0; color: var(--dim); text-wrap: balance; }
 .talks .tk-yr { --thumb: 96px; display: grid; grid-template-columns: calc(100% / 3 - 9ch - var(--thumb) - var(--gut)) minmax(0, 1fr); margin-top: 52px; border-top: 1px solid var(--ink); }
@@ -99,7 +99,7 @@ html:has(.talks) { background: #03050a; }
 .talks .tk-row:first-child { border-top: 0; }
 .talks .tk-row .tk-date, .talks .tk-row .tk-kind, .talks .tk-row .tk-event { color: var(--dim); }
 .talks .tk-row .tk-thumb { width: var(--thumb); aspect-ratio: 16 / 9; margin-top: 2px; }
-.talks .tk-row .tk-thumb img { display: block; width: 100%; height: 100%; image-rendering: pixelated; filter: grayscale(1) contrast(1.1) brightness(.72); }
+.talks .tk-row .tk-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(.78); transition: filter .2s ease-out; }
 .talks .tk-row .tk-title { padding-left: var(--gut); }
 .talks .tk-row .tk-title b { margin: -1px -.5ch; padding: 1px .5ch; font-weight: 500; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .talks div.tk-row .tk-title b { color: var(--mid); }
@@ -107,11 +107,11 @@ html:has(.talks) { background: #03050a; }
 .talks .tk-row .tk-kind { padding-left: 3ch; font-size: 13px; }
 @media (hover: hover) {
   .talks a.tk-row:hover .tk-title b { background: var(--ink); color: var(--bg); }
-  .talks a.tk-row:hover .tk-thumb img { filter: none; }
+  .talks a.tk-row:hover .tk-thumb img { filter: grayscale(1); }
   .talks a.tk-row:hover .tk-date { color: var(--ink); }
 }
 .talks .tk-row.is-lit .tk-title b, .talks .tk-row.is-mark .tk-title b, .talks a.tk-row:active .tk-title b, .talks a.tk-row:focus-visible .tk-title b { background: var(--ink); color: var(--bg); }
-.talks .tk-row.is-lit .tk-thumb img, .talks .tk-row.is-mark .tk-thumb img, .talks a.tk-row:active .tk-thumb img, .talks a.tk-row:focus-visible .tk-thumb img { filter: none; }
+.talks .tk-row.is-lit .tk-thumb img, .talks .tk-row.is-mark .tk-thumb img, .talks a.tk-row:active .tk-thumb img, .talks a.tk-row:focus-visible .tk-thumb img { filter: grayscale(1); }
 .talks a.tk-row:focus-visible { outline: none; }
 
 /* too narrow for three across: each pick is its frame at full width over title and record on the left, note on
