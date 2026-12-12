@@ -1,64 +1,58 @@
-import React from 'react';
+// The folder tree in the middle of the home page. To change the links, edit TREE: a folder with an href is
+// a link itself, a folder with kids is a heading for the links under it. Styles: .folder-structure in globals.css.
 
-interface FolderStructureProps {
-  flickerRate: number;
+import Link from "next/link"
+
+type Leaf = { name: string; href: string }
+type Folder = { name: string; href?: string; kids?: Leaf[] }
+
+const ROOT = "dmarz/"
+
+const TREE: Folder[] = [
+  { name: "about/", href: "/about" },
+  {
+    name: "socials/",
+    kids: [
+      { name: "x", href: "https://x.com/DistributedMarz" },
+      { name: "instagram", href: "https://www.instagram.com/dmarzzzzzz/" },
+      { name: "github", href: "https://github.com/dmarzzz" },
+    ],
+  },
+  { name: "writings/", href: "https://writings.dmarz.xyz" },
+  { name: "visual/", href: "https://visual.dmarz.xyz" },
+  { name: "talks/", href: "/talks" },
+  { name: "contact/", href: "https://hi.dmarz.xyz/contact" },
+]
+
+function FolderName({ name, href }: Folder) {
+  if (!href) return <span>{name}</span>
+  // pages of this site go through the router; his other sites open in the same tab
+  return href.startsWith("/") ? <Link href={href}>{name}</Link> : <a href={href}>{name}</a>
 }
 
-const FolderStructure: React.FC<FolderStructureProps> = ({ flickerRate }) => {
-  return (
-    <ul className="folder-structure mt-4 neon-glow" style={{ animation: `flicker ${flickerRate}s infinite` }}>
-      <li>
-        daniel_marz/
-        <ul>
-          <li className="relative before:border-l ml-4 before:mr-4 before:border-b before:absolute before:-top-[3px] before:-left-3 before:w-3 before:h-4 border-white">
-            about/
-            <ul className="relative before:border-l ml-4 before:mr-4 before:border-b before:absolute before:-top-[3px] before:-left-3 before:w-3 before:h-4 border-white">
-              <li> <a href="/about"> <p>about.html </p> </a> </li>
+const FolderStructure = () => (
+  <nav className="folder-structure" aria-label="pages">
+    <span>{ROOT}</span>
+    <ul>
+      {TREE.map((folder) => (
+        <li key={folder.name}>
+          <FolderName {...folder} />
+          {folder.kids && (
+            <ul>
+              {folder.kids.map((leaf) => (
+                <li key={leaf.name}>
+                  <a href={leaf.href} target="_blank" rel="noopener noreferrer">
+                    <span aria-hidden="true">🔗 </span>
+                    {leaf.name}
+                  </a>
+                </li>
+              ))}
             </ul>
-            {/* <ul className="relative before:border-l ml-4 before:mr-4 before:border-b before:absolute before:-top-[3px] before:-left-3 before:w-3 before:h-4 border-white">
-              <li> <a href="/about"> <p>cause_areas.html </p> </a> </li>
-            </ul> */}
-          </li>
-          <li className="relative before:border-l ml-4 before:mr-4 before:border-b before:absolute before:-top-[83px] before:-left-3 before:w-3 before:h-[95px] border-white">
-            writing/
-            <ul className="relative before:border-l ml-4 before:mr-4 before:border-b before:absolute before:-top-[3px] before:-left-3 before:w-3 before:h-4 border-white">
-              <li><a href="https://hackmd.io/@dmarz" target="_blank" rel="noopener noreferrer">🔗 hackMd</a></li>
-            </ul>
-            <ul className="relative before:border-l ml-4 before:mr-4 before:border-b before:absolute before:-top-[3px] before:-left-3 before:w-3 before:h-4 border-white">
-              <li><a href="https://github.com/dmarzzz" target="_blank" rel="noopener noreferrer">🔗 github</a></li>
-            </ul>
-            <ul className="relative before:border-l ml-4 before:mr-4 before:border-b before:absolute before:-top-[3px] before:-left-3 before:w-3 before:h-4 border-white">
-              <li><a href="https://blog.dmarz.xyz/" target="_blank" rel="noopener noreferrer">🔗 blog</a></li>
-            </ul>
-            {/* <ul className="relative before:border-l ml-4 before:mr-4 before:border-b before:absolute before:-top-[3px] before:-left-3 before:w-3 before:h-4 border-white">
-              <li><a href="https://github.com/dmarzzz" target="_blank" rel="noopener noreferrer"> personal.html </a></li>
-            </ul> */}
-          </li>
-          <li className="relative before:border-l ml-4 before:mr-4 before:border-b before:absolute before:-top-[95px] before:-left-3 before:w-3 before:h-[110px] border-white">
-            pulses/
-            <ul className="relative before:border-l ml-4 before:mr-4 before:border-b before:absolute before:-top-[3px] before:-left-3 before:w-3 before:h-4 border-white">
-              <li><a href="https://osscore.org/" target="_blank" rel="noopener noreferrer">🔗 github</a></li>
-            </ul>
-            <ul className="relative before:border-l ml-4 before:mr-4 before:border-b before:absolute before:-top-[3px] before:-left-3 before:w-3 before:h-4 border-white">
-              <li><a href="https://arxivp.ulse.info" target="_blank" rel="noopener noreferrer">🔗 arxiv</a></li>
-            </ul>
-          </li>
-          {/* <li className="relative before:border-l ml-4 before:mr-4 before:border-b before:absolute before:-top-[83px] before:-left-3 before:w-3 before:h-[95px] border-white">
-          <a href="https://en.wikipedia.org/wiki/Fl%C3%A2neur">flânerie/</a>
-            <ul className="relative before:border-l ml-4 before:mr-4 before:border-b before:absolute before:-top-[3px] before:-left-3 before:w-3 before:h-4 border-white">
-              <li><a href="/books" target="_blank" rel="noopener noreferrer">books.html </a></li>
-            </ul>
-            <ul className="relative before:border-l ml-4 before:mr-4 before:border-b before:absolute before:-top-[3px] before:-left-3 before:w-3 before:h-4 border-white">
-              <li><a href="/movies" target="_blank" rel="noopener noreferrer">movies.html </a></li>
-            </ul>
-            <ul className="relative before:border-l ml-4 before:mr-4 before:border-b before:absolute before:-top-[3px] before:-left-3 before:w-3 before:h-4 border-white">
-              <li><a href="/movies" target="_blank" rel="noopener noreferrer">packs.html </a></li>
-            </ul>
-          </li> */}
-        </ul>
-      </li>
+          )}
+        </li>
+      ))}
     </ul>
-  );
-}
+  </nav>
+)
 
-export default FolderStructure;
+export default FolderStructure
