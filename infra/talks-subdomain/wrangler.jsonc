@@ -1,0 +1,10 @@
+{
+  // talks.dmarz.xyz, a redirect to https://www.dmarz.xyz/talks (Cloudflare Worker "talks", no assets).
+  // Deploy from the repo root: npx wrangler@4 deploy --config infra/talks-subdomain/wrangler.jsonc
+  "name": "talks",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "talks.dmarz.xyz", "custom_domain": true }]
+}
