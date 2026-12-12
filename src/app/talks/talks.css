@@ -1,5 +1,5 @@
 /* The talks page (page.tsx, TalksLive.tsx). Scoped to .talks, classes prefixed tk-. Same ground and face as the
-   home page. The page sits on three equal columns: the three picks are one each, and in the list the first
+   home page. The page sits on three equal columns: the picks share the width between them, and in the list the first
    column holds year, date and still so every title starts on the second column's edge. */
 html:has(.talks) { background: #03050a; }
 .talks {
@@ -48,9 +48,9 @@ html:has(.talks) { background: #03050a; }
 .talks .tk-axis span { flex: 1 1 0; position: relative; padding-top: 7px; }
 .talks .tk-axis span::before { content: ""; position: absolute; left: 0; top: 0; height: 5px; border-left: 1px solid var(--dim); }
 
-/* the three to start with: one strip of three frames over a record whose lines run on shared rules */
+/* the highlights: one strip of frames, side by side, over a record whose lines run on shared rules */
 .talks .tk-picks { padding-top: 44px; }
-.talks .tk-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(7, auto); column-gap: 2px; padding-top: 14px; }
+.talks .tk-trio { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); grid-template-rows: repeat(7, auto); column-gap: 2px; padding-top: 14px; }
 .talks .tk-pick { display: grid; grid-row: 1 / span 7; grid-template-rows: subgrid; scroll-margin-top: 40px; }
 .talks .tk-pick > :not(.tk-shot) { padding-right: var(--gut); }
 .talks .tk-shot { position: relative; display: block; overflow: hidden; background: #000; }

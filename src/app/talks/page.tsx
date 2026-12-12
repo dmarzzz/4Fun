@@ -7,10 +7,10 @@ import "./talks.css"
 
 // The talks page, from src/lib/talks.json (title, event, date, place, kind, url).
 //
-// Top: every talk as one square on a strip of months, oldest on the left. Bright squares are the three picks,
+// Top: every talk as one square on a strip of months, oldest on the left. Bright squares are the picks,
 // hollow ones have no recording. Pointing at a square names the talk; a click goes to it (TalksLive.tsx).
 //
-// A talk with "pick" (1, 2, 3) is shown first, in that order: a frame of the talk in black and white ("img", "w",
+// A talk with "pick" (1, 2, ...) is shown first, in that order, side by side: a frame of the talk in black and white ("img", "w",
 // "h") with where it was given on the frame ("venue", and its mark "logo", "lw", "lh" when there is one), then
 // the record (event, place, date and "mins"), a note ("note") and the links ("slides"). The frame arrives as a
 // 16 x 9 mosaic (the same file name ending .m.png) and comes into focus. With a mouse it also scrubs: "strip" is
@@ -109,7 +109,7 @@ function Pick({ t, id }: { t: Talk; id: string }) {
           <b>{t.title}</b>
         )}
       </h3>
-      {/* the record: three lines, each on the same rule across all three picks */}
+      {/* the record: three lines, each on the same rule across the picks */}
       <p className="tk-fact">{t.event}</p>
       <p className="tk-fact">{t.place}</p>
       <p className="tk-fact tk-when">
@@ -217,7 +217,7 @@ export default function Talks() {
           {picks.length > 0 && (
             <section className="tk-picks">
               <h2 className="tk-head">highlights</h2>
-              <div className="tk-trio">
+              <div className="tk-trio" style={{ "--n": picks.length } as CSSProperties}>
                 {picks.map(({ t, id }) => (
                   <Pick key={id} t={t} id={id} />
                 ))}

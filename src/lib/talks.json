@@ -6,7 +6,7 @@
     "place": "New York, NY (Variant)",
     "kind": "talk",
     "url": "https://newcollectives.org/presentations/2026-11-09/dmarz/",
-    "pick": 3,
+    "pick": 2,
     "img": "/talks/mechanism-design.jpg",
     "mins": 24,
     "slides": "https://mech-design-lessons-9605767100.vercel.app/",
@@ -57,32 +57,6 @@
     "thumb": "/talks/t/T6mBqhHLu_U.jpg"
   },
   {
-    "title": "AI automation experimentation for TG and Github",
-    "event": "Flashbots L2 Demo Day (inaugural)",
-    "date": "2025-03",
-    "place": "online",
-    "kind": "talk",
-    "url": "https://www.youtube.com/watch?v=aCVbilFP8NE",
-    "thumb": "/talks/t/aCVbilFP8NE.jpg"
-  },
-  {
-    "title": "Privacy + Security for Data Sovereignty",
-    "event": "AI Data Summit (Vana), ETHDenver week",
-    "date": "2025-02-28",
-    "place": "Denver, CO (blanc)",
-    "kind": "panel",
-    "url": "https://www.youtube.com/watch?v=8U2xdyPon_0",
-    "thumb": "/talks/t/8U2xdyPon_0.jpg"
-  },
-  {
-    "title": "Supercharging the Superchain with Rollup Boost",
-    "event": "Superchain Space Denver (Optimism), ETHDenver week",
-    "date": "2025-02-25",
-    "place": "Denver, CO",
-    "kind": "talk",
-    "url": null
-  },
-  {
     "title": "Infra For Agentic Apps (moderator)",
     "event": "Agentic Ethereum 2025 Summit (ETHGlobal)",
     "date": "2025-02-07",
@@ -122,21 +96,6 @@
     "place": "Bangkok, Thailand (Stage 1)",
     "kind": "talk",
     "url": "https://www.youtube.com/watch?v=IYZiYFzIzKc",
-    "pick": 2,
-    "img": "/talks/devcon-rollup-boost.jpg",
-    "mins": 25,
-    "note": "L2s delivered cheap block space but little that is new, and Rollup-Boost lets a chain change how its blocks are built without forking its stack.",
-    "w": 1200,
-    "h": 676,
-    "venue": "Devcon 7",
-    "logo": "/talks/venue/devcon7.svg",
-    "lw": 536.18,
-    "lh": 160,
-    "strip": "/talks/devcon-rollup-boost.strip.webp",
-    "frames": 30,
-    "cols": 6,
-    "t0": 0,
-    "span": 1504,
     "thumb": "/talks/t/IYZiYFzIzKc.jpg"
   },
   {
@@ -147,23 +106,6 @@
     "kind": "talk",
     "url": "https://youtu.be/I85YNxWhd8U",
     "thumb": "/talks/t/I85YNxWhd8U.jpg"
-  },
-  {
-    "title": "TEE for Block Building & Preconfs (navigator)",
-    "event": "TEE.salon Bangkok Edition (Flashbots), Devcon week",
-    "date": "2024-11-10",
-    "place": "Bangkok, Thailand",
-    "kind": "panel",
-    "url": "https://youtu.be/Ro-GrUNlUp4",
-    "thumb": "/talks/t/Ro-GrUNlUp4.jpg"
-  },
-  {
-    "title": "TEE for Multi-prover",
-    "event": "TEE.salon Bangkok Edition (Flashbots), Devcon week",
-    "date": "2024-11-10",
-    "place": "Bangkok, Thailand",
-    "kind": "panel",
-    "url": null
   },
   {
     "title": "Dark Pools in Traditional Finance Panel",
@@ -191,14 +133,6 @@
     "kind": "panel",
     "url": "https://www.youtube.com/watch?v=JDHuTXLmMDA",
     "thumb": "/talks/t/JDHuTXLmMDA.jpg"
-  },
-  {
-    "title": "Interop: A Block Builders Perspective",
-    "event": "Optimistic Gathering 2024, EthCC week",
-    "date": "2024-07-09",
-    "place": "Brussels, Belgium (The EGG)",
-    "kind": "talk",
-    "url": null
   },
   {
     "title": "Sequencer preconfs with TEEs",

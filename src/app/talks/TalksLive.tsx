@@ -3,7 +3,7 @@
 // What moves on the talks page. The page reads the same without it.
 //
 // 1. Focus: each pick's frame starts as its 16 x 9 mosaic and, once it is on screen, steps down through finer
-//    mosaics to the photograph. Once per visit, the three a beat apart.
+//    mosaics to the photograph. Once per visit, a beat apart.
 // 2. Scrub (mouse only): moving across a pick's frame moves through the recording. The stills come from one sheet
 //    per talk, fetched the first time the pointer arrives. The clock shows where in the talk you are, and for a
 //    YouTube recording a click opens it at that second.
