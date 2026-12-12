@@ -210,15 +210,6 @@
     "thumb": "/talks/t/ejiXNSgFQCg.jpg"
   },
   {
-    "title": "Flashwares V: What do MEV apps want from TEEs anyway?",
-    "event": "Flashwares (Flashbots livestream series)",
-    "date": "2024-06-25",
-    "place": "online",
-    "kind": "workshop",
-    "url": "https://www.youtube.com/watch?v=djZf2RIWtes",
-    "thumb": "/talks/t/djZf2RIWtes.jpg"
-  },
-  {
     "title": "Heterogeneity in Block Space Markets",
     "event": "MEV.market (Flashbots x Nethermind)",
     "date": "2024-03-12",
