@@ -1,13 +1,12 @@
 "use client"
 
 // The home page: the dmarz/ folder tree over a flight through tumbling blocks (tumble.ts). Folders are plain names;
-// the links out sit under socials/, each with its company's mark. To add an entry, add it to PAGES or OUT.
+// the links out sit under socials/, as plain names too. To add an entry, add it to PAGES or OUT.
 
 import { useEffect, useRef } from "react"
 import Link from "next/link"
 import { plexMono } from "../../lib/fonts"
 import { startCube } from "./cube"
-import { LOGOS } from "./logos"
 import { startTumble } from "./tumble"
 import "./home.css"
 
@@ -28,14 +27,6 @@ const PAGES: Entry[] = [
   { name: "talks", href: "/talks" },
   { name: "contact", href: "https://hi.dmarz.xyz/contact" },
 ]
-
-function Mark({ name }: { name: string }) {
-  return (
-    <svg className="hm-mark" viewBox="0 0 24 24" aria-hidden="true">
-      <path d={LOGOS[name]} />
-    </svg>
-  )
-}
 
 export function HomeTree() {
   const field = useRef<HTMLCanvasElement>(null)
@@ -83,10 +74,7 @@ export function HomeTree() {
                     {p.kids.map((k) => (
                       <li key={k.name}>
                         <a href={k.href} target="_blank" rel="noopener noreferrer">
-                          <b>
-                            <Mark name={k.name} />
-                            {k.name}
-                          </b>
+                          <b>{k.name}</b>
                         </a>
                       </li>
                     ))}
