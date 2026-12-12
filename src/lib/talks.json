@@ -237,6 +237,16 @@
     "thumb": "/talks/t/JsRqXjQHkyQ.jpg"
   },
   {
+    "title": "PBS Expansion Pack: Land of L2s (given for me by Nethermind's CEO)",
+    "event": "Rollup Frontier Day (AltLayer), Devconnect week",
+    "date": "2023-11-17",
+    "place": "Istanbul, Turkey",
+    "kind": "talk",
+    "url": "https://youtu.be/Bv9F_MouwMs",
+    "proxy": true,
+    "thumb": "/talks/t/Bv9F_MouwMs.jpg"
+  },
+  {
     "title": "SUAVE and SUAPPS",
     "event": "Devconnect Istanbul",
     "date": "2023-11-15",
