@@ -43,7 +43,6 @@ type Talk = {
   mins?: number
   note?: string
   slides?: string
-  proxy?: boolean
   strip?: string
   frames?: number
   cols?: number
@@ -182,8 +181,7 @@ export default function Talks() {
     return dated.filter((x) => (x.t.date as string).startsWith(key)).sort((a, b) => ((a.t.date as string) < (b.t.date as string) ? -1 : 1))
   })
   const span = Array.from({ length: y1 - y0 + 1 }, (_, i) => y0 + i)
-  // a talk someone else gave in his place ("proxy") is listed but not counted
-  const rest = `${all.filter((x) => !x.t.proxy).length} talks, ${y0} to ${y1}`
+  const rest = `${all.length} talks, ${y0} to ${y1}`
 
   return (
     <div className={`talks ${plexMono.className}`}>

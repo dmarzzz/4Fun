@@ -36,7 +36,7 @@ html:has(.talks) { background: #03050a; }
 .talks .tk-crumb a:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
 .talks .tk-readout { margin: 0; overflow: hidden; color: var(--dim); font-size: 13px; text-align: right; white-space: pre; text-overflow: ellipsis; }
 .talks .tk-readout.is-on { color: var(--ink); }
-.talks .tk-span { grid-column: 1 / -1; display: flex; align-items: flex-end; height: calc(6 * (var(--sq) + 3px)); margin-top: 16px; --sq: clamp(4px, calc((100vw - 2 * var(--pad)) / 48 - 3px), 11px); }
+.talks .tk-span { grid-column: 1 / -1; display: flex; align-items: flex-end; height: calc(5 * (var(--sq) + 3px)); margin-top: 16px; --sq: clamp(4px, calc((100vw - 2 * var(--pad)) / 48 - 3px), 11px); }
 .talks .tk-mo { flex: 1 1 0; display: flex; flex-direction: column-reverse; gap: 3px; padding-bottom: 5px; }
 .talks .tk-span i { display: block; width: var(--sq); height: var(--sq); background: color-mix(in srgb, var(--dim) 72%, var(--bg)); }
 .talks .tk-span i.is-pick { background: var(--ink); }

@@ -4,7 +4,8 @@
 For every talk in src/lib/talks.json with a YouTube link, fetches the video's
 still and writes it in grey at 192 x 108 to public/talks/t/<video id>.jpg. The page
 shows it at 96 x 54 (64 x 36 on a narrow screen), a little dimmed until pointed at.
-Sets "thumb" on the talk. Run it after adding a talk. Needs Pillow.
+Sets "thumb" on the talk. A talk with "still" (a video id) shows that video's still
+instead of its own. Run it after adding a talk. Needs Pillow.
 """
 import io
 import json
@@ -29,7 +30,7 @@ def main():
     talks = json.loads(DATA.read_text())
     OUT.mkdir(parents=True, exist_ok=True)
     for t in talks:
-        vid = video_id(t.get("url"))
+        vid = t.get("still") or video_id(t.get("url"))  # "still": show another video's still on this row
         if not vid:
             t.pop("thumb", None)
             continue

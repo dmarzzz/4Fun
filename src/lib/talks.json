@@ -237,30 +237,14 @@
     "thumb": "/talks/t/JsRqXjQHkyQ.jpg"
   },
   {
-    "title": "PBS Expansion Pack: Land of L2s (given for me by Nethermind's CEO)",
+    "title": "PBS Expansion Pack: Land of L2s",
     "event": "Rollup Frontier Day (AltLayer), Devconnect week",
     "date": "2023-11-17",
     "place": "Istanbul, Turkey",
     "kind": "talk",
     "url": "https://youtu.be/Bv9F_MouwMs",
-    "proxy": true,
-    "thumb": "/talks/t/Bv9F_MouwMs.jpg"
-  },
-  {
-    "title": "SUAVE and SUAPPS",
-    "event": "Devconnect Istanbul",
-    "date": "2023-11-15",
-    "place": "Istanbul, Turkey (Devconnect coworking space)",
-    "kind": "workshop",
-    "url": null
-  },
-  {
-    "title": "SUAVE & SUAPPs - Decentralize your MEV application",
-    "event": "Nethermind Summit Istanbul, Devconnect week",
-    "date": "2023-11-15",
-    "place": "Istanbul, Turkey (Workinton)",
-    "kind": "talk",
-    "url": null
+    "thumb": "/talks/t/Gi3zqrv_hHk.jpg",
+    "still": "Gi3zqrv_hHk"
   },
   {
     "title": "MEVM: Private EVM Computation for MEV",
@@ -270,23 +254,6 @@
     "kind": "talk",
     "url": "https://www.youtube.com/watch?v=Q0GNVSl9YZg",
     "thumb": "/talks/t/Q0GNVSl9YZg.jpg"
-  },
-  {
-    "title": "PBS Expansion Pack: Land of L2s",
-    "event": "Research Day: Infra Frontiers for Modular (SevenX Ventures), Devconnect week",
-    "date": "2023-11-12",
-    "place": "Istanbul, Turkey",
-    "kind": "talk",
-    "url": "https://youtu.be/Gi3zqrv_hHk",
-    "thumb": "/talks/t/Gi3zqrv_hHk.jpg"
-  },
-  {
-    "title": "How to Build a Block",
-    "event": "Permissionless II (Blockworks)",
-    "date": "2023-09-11",
-    "place": "Austin, TX",
-    "kind": "panel",
-    "url": "https://blockworks.com/event/permissionless-2023/recordings?room=38041&session=514065"
   },
   {
     "title": "Intents, Suave, and Off-Chain Auction Infrastructure",
