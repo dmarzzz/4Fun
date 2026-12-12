@@ -26,6 +26,7 @@ const PAGES: Entry[] = [
   { name: "writings", href: "https://writings.dmarz.xyz" },
   { name: "visual", href: "https://visual.dmarz.xyz" },
   { name: "talks", href: "/talks" },
+  { name: "contact", href: "https://hi.dmarz.xyz/contact" },
 ]
 
 function Mark({ name }: { name: string }) {
