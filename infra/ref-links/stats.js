@@ -1,5 +1,6 @@
-// go.dmarz.xyz/stats: the page (client/stats.html) and the numbers behind it (/stats/data). Opened once with ?key=, which
-// becomes a cookie; the Worker holds only the key's SHA-256. Without it the address is a plain 404.
+// The numbers behind Monitor > Visitors in cyber. Only cyber reads them: it sends a key from its own key store, and this
+// Worker holds only the key's SHA-256. A person who opens /stats lands in cyber, where they sign in.
+const PAGE = "https://cyber.dmarz.xyz/monitor/?view=visitors"
 const WHOLE = { days: 30, most: 366 }
 
 const private_ = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex", "Referrer-Policy": "no-referrer", "X-Content-Type-Options": "nosniff" }
@@ -65,23 +66,8 @@ async function data(url, env) {
 
 export async function stats(request, env) {
   const url = new URL(request.url)
-  const given = url.searchParams.get("key")
-  if (url.pathname === "/stats" && (await allowed(given, env))) {
-    const headers = new Headers({ ...private_, Location: "/stats" })
-    headers.append("Set-Cookie", `stats=${given}; Path=/stats; Max-Age=31536000; Secure; HttpOnly; SameSite=Lax`)
-    headers.append("Set-Cookie", "me=1; Domain=dmarz.xyz; Path=/; Max-Age=31536000; Secure; HttpOnly; SameSite=Lax")
-    return new Response(null, { status: 302, headers })
-  }
-  const held = /(?:^|;\s*)stats=([^;]+)/.exec(request.headers.get("Cookie") ?? "")?.[1]
-  if (!(await allowed(held, env))) return new Response("Not found", { status: 404, headers: private_ })
-  if (url.pathname === "/stats/data") return Response.json(await data(url, env), { headers: private_ })
-  if (url.pathname !== "/stats") return new Response("Not found", { status: 404, headers: private_ })
-  const html = await env.ASSETS.fetch(new URL("/stats.html", url))
-  return new Response(html.body, {
-    headers: {
-      ...private_,
-      "Content-Type": "text/html; charset=utf-8",
-      "Content-Security-Policy": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
-    },
-  })
+  if (url.pathname === "/stats") return new Response(null, { status: 302, headers: { ...private_, Location: PAGE } })
+  const key = /^Bearer (.+)$/.exec(request.headers.get("Authorization") ?? "")?.[1]
+  if (url.pathname !== "/stats/data" || !(await allowed(key, env))) return new Response("Not found", { status: 404, headers: private_ })
+  return Response.json(await data(url, env), { headers: private_ })
 }

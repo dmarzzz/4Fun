@@ -3,7 +3,7 @@
   // From this folder:
   //   table:   npx wrangler@4 d1 migrations apply refs --remote
   //   deploy:  npx wrangler@4 deploy --config wrangler.jsonc
-  //   secrets: SALT (any random text) and STATS_KEY_SHA256 (of the key in ~/.config/cyber/dmarz-stats.key)
+  //   secrets: SALT (any random text) and STATS_KEY_SHA256 (of the key in the "visitors" entry of cyber_keys)
   // A route runs before the site's own Worker on the same host, so the sites need no change.
   // hi lists its pages one by one to keep this Worker out of its form API.
   "name": "ref-links",
