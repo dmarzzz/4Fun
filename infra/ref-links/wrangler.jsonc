@@ -1,0 +1,28 @@
+{
+  // Ref links on dmarz.xyz and its subdomains (Cloudflare Worker "ref-links"); worker.js says how it works.
+  // From this folder:
+  //   table:  npx wrangler@4 d1 migrations apply refs --remote
+  //   deploy: npx wrangler@4 deploy --config wrangler.jsonc
+  //   read:   npx wrangler@4 d1 execute refs --remote --command "SELECT ref, page, COUNT(*) clicks FROM clicks GROUP BY ref, page"
+  // A route runs before the site's own Worker on the same host, so the sites need no change.
+  "name": "ref-links",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "go.dmarz.xyz", "custom_domain": true },
+    { "pattern": "writings.dmarz.xyz/x*", "zone_name": "dmarz.xyz" },
+    { "pattern": "writings.dmarz.xyz/ig*", "zone_name": "dmarz.xyz" },
+    { "pattern": "visual.dmarz.xyz/x*", "zone_name": "dmarz.xyz" },
+    { "pattern": "visual.dmarz.xyz/ig*", "zone_name": "dmarz.xyz" },
+    { "pattern": "talks.dmarz.xyz/x*", "zone_name": "dmarz.xyz" },
+    { "pattern": "talks.dmarz.xyz/ig*", "zone_name": "dmarz.xyz" },
+    { "pattern": "hi.dmarz.xyz/x*", "zone_name": "dmarz.xyz" },
+    { "pattern": "hi.dmarz.xyz/ig*", "zone_name": "dmarz.xyz" },
+    { "pattern": "aso.dmarz.xyz/x*", "zone_name": "dmarz.xyz" },
+    { "pattern": "aso.dmarz.xyz/ig*", "zone_name": "dmarz.xyz" }
+  ],
+  "d1_databases": [{ "binding": "DB", "database_name": "refs", "database_id": "44e297f9-1c02-4626-ae6c-d75dcfd67c32" }],
+  "observability": { "enabled": true }
+}
