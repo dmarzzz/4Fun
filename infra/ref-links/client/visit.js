@@ -13,12 +13,12 @@
     send({ kind: "time", seconds: Math.round(shown / 1000) })
   }
 
-  const open = (referer) => {
+  const open = (referer, url = location.href) => {
     view = [...crypto.getRandomValues(new Uint8Array(12))].map((byte) => byte.toString(16).padStart(2, "0")).join("")
     page = location.pathname
     shown = pressed = 0
     since = document.visibilityState === "visible" ? performance.now() : 0
-    send({ kind: "view", url: location.href, title: document.title, referer })
+    send({ kind: "view", url, title: document.title, referer })
     const clean = new URL(location.href)
     if (clean.searchParams.has("ref")) {
       clean.searchParams.delete("ref")
@@ -58,5 +58,6 @@
   addEventListener("click", onPress, true)
   addEventListener("auxclick", (event) => event.button === 1 && onPress(event), true)
 
-  open(document.referrer)
+  // The address the page was opened with: a page may tidy its own address bar before this runs, as orbits does.
+  open(document.referrer, performance.getEntriesByType("navigation")[0]?.name || location.href)
 })()
