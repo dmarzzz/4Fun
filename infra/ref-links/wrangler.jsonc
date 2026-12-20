@@ -1,9 +1,9 @@
 {
   // Where visitors to dmarz.xyz and its subdomains come from (Cloudflare Worker "ref-links"); worker.js says how it works.
   // From this folder:
-  //   table:  npx wrangler@4 d1 migrations apply refs --remote
-  //   deploy: npx wrangler@4 deploy --config wrangler.jsonc
-  //   read:   npx wrangler@4 d1 execute refs --remote --command "SELECT ref, via, page, COUNT(*) n FROM clicks GROUP BY ref, via, page ORDER BY n DESC"
+  //   table:   npx wrangler@4 d1 migrations apply refs --remote
+  //   deploy:  npx wrangler@4 deploy --config wrangler.jsonc
+  //   secrets: SALT (any random text) and STATS_KEY_SHA256 (of the key in ~/.config/cyber/dmarz-stats.key)
   // A route runs before the site's own Worker on the same host, so the sites need no change.
   // hi lists its pages one by one to keep this Worker out of its form API.
   "name": "ref-links",
@@ -16,12 +16,16 @@
     { "pattern": "writings.dmarz.xyz/*", "zone_name": "dmarz.xyz" },
     { "pattern": "visual.dmarz.xyz/*", "zone_name": "dmarz.xyz" },
     { "pattern": "talks.dmarz.xyz/*", "zone_name": "dmarz.xyz" },
+    { "pattern": "notes.dmarz.xyz/*", "zone_name": "dmarz.xyz" },
+    { "pattern": "cyber-lite-survey.dmarz.xyz/*", "zone_name": "dmarz.xyz" },
+    { "pattern": "hi.dmarz.xyz/_v/*", "zone_name": "dmarz.xyz" },
     { "pattern": "hi.dmarz.xyz/contact*", "zone_name": "dmarz.xyz" },
     { "pattern": "hi.dmarz.xyz/coffee*", "zone_name": "dmarz.xyz" },
     { "pattern": "hi.dmarz.xyz/x*", "zone_name": "dmarz.xyz" },
     { "pattern": "hi.dmarz.xyz/ig*", "zone_name": "dmarz.xyz" },
     { "pattern": "aso.dmarz.xyz/*", "zone_name": "dmarz.xyz" }
   ],
+  "assets": { "directory": "./client", "binding": "ASSETS", "run_worker_first": true, "html_handling": "none" },
   "d1_databases": [{ "binding": "DB", "database_name": "refs", "database_id": "44e297f9-1c02-4626-ae6c-d75dcfd67c32" }],
   "observability": { "enabled": true }
 }
