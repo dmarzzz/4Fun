@@ -88,7 +88,7 @@ const state = Object.fromEntries(new URLSearchParams(location.hash.slice(1)))
 const open = new Set()
 const number = (n) => (n ?? 0).toLocaleString("en-US")
 const time = (s) => (s == null ? "–" : s < 60 ? s + "s" : s < 3600 ? Math.floor(s / 60) + "m " + (s % 60) + "s" : Math.floor(s / 3600) + "h " + Math.floor((s % 3600) / 60) + "m")
-const short = (site) => (site === "www.dmarz.xyz" ? "home" : site.replace(".dmarz.xyz", "").replace("cyber-lite-", ""))
+const short = (site) => (site === "www.dmarz.xyz" ? "home" : site.replace(".dmarz.xyz", ""))
 const place = (page) => { const [site, ...rest] = page.split("/"); return short(site) + (rest.length ? "/" + rest.join("/") : "") }
 const date = (day) => new Date(day + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" })
 const region = new Intl.DisplayNames(["en"], { type: "region" })

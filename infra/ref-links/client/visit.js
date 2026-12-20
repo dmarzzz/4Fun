@@ -3,7 +3,6 @@
 ;(() => {
   const script = document.currentScript
   const door = new URL("e", script.src).href
-  const clicks = script.dataset.clicks !== "off"
   let view, page, shown, since, pressed
 
   const send = (body) => navigator.sendBeacon(door, JSON.stringify({ id: view, ...body }))
@@ -48,18 +47,16 @@
   addEventListener("pagehide", () => since && pause())
   addEventListener("pageshow", (event) => event.persisted && open(location.origin))
 
-  if (clicks) {
-    const onPress = (event) => {
-      const on = event.target instanceof Element && event.target.closest("a, button, summary, [role=button], [role=tab], img")
-      if (!on || pressed++ >= 100) return
-      const picture = on.matches("img") ? on : on.querySelector("img")
-      const words = on.getAttribute("aria-label") || on.innerText || on.title || picture?.alt || on.id || ""
-      const link = on.closest("a")?.href || picture?.currentSrc || ""
-      send({ kind: "click", label: words.replace(/\s+/g, " ").trim().slice(0, 100), href: link.startsWith("http") ? link : "" })
-    }
-    addEventListener("click", onPress, true)
-    addEventListener("auxclick", (event) => event.button === 1 && onPress(event), true)
+  const onPress = (event) => {
+    const on = event.target instanceof Element && event.target.closest("a, button, summary, [role=button], [role=tab], img")
+    if (!on || pressed++ >= 100) return
+    const picture = on.matches("img") ? on : on.querySelector("img")
+    const words = on.getAttribute("aria-label") || on.innerText || on.title || picture?.alt || on.id || ""
+    const link = on.closest("a")?.href || picture?.currentSrc || ""
+    send({ kind: "click", label: words.replace(/\s+/g, " ").trim().slice(0, 100), href: link.startsWith("http") ? link : "" })
   }
+  addEventListener("click", onPress, true)
+  addEventListener("auxclick", (event) => event.button === 1 && onPress(event), true)
 
   open(document.referrer)
 })()

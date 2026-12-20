@@ -5,6 +5,7 @@
 //             visit and takes the ref out of the address bar. The home page's /x and /ig come in by next.config.js.
 //   reading:  go.dmarz.xyz/stats, for dmarz only.
 // Not counted: bots, and browsers that have opened /stats (they carry the cookie me=1).
+// Only dmarz.xyz and the pages it leads to are counted: about, talks, hi, visual, writings, and the notes writings links to.
 // orbits.dmarz.xyz is left out on purpose: its privacy page promises no analytics.
 // New bio link: add it to REFS, to next.config.js and to the hi routes. New site: add it to SITES and to routes.
 import { stats } from "./stats.js"
@@ -13,16 +14,13 @@ const REFS = ["x", "ig"]
 const HOME = "www.dmarz.xyz"
 
 // to: where a bio link lands. scripts: false for pages that forbid scripts; their views are counted here, without time or clicks.
-// clicks: false where a click is somebody's answer.
 const SITES = {
   "go.dmarz.xyz": { to: `https://${HOME}/` },
   "writings.dmarz.xyz": {},
   "visual.dmarz.xyz": {},
   "talks.dmarz.xyz": { to: `https://${HOME}/talks`, moved: true },
   "hi.dmarz.xyz": { to: "https://hi.dmarz.xyz/contact" },
-  "aso.dmarz.xyz": {},
   "notes.dmarz.xyz": { scripts: false },
-  "cyber-lite-survey.dmarz.xyz": { clicks: false },
 }
 
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|headless|lighthouse|curl|wget|python|go-http|node-fetch|axios|scrapy/i
@@ -92,7 +90,7 @@ async function take(request, env) {
   } else if (sent.kind === "time" && Number.isFinite(sent.seconds)) {
     const seconds = Math.min(Math.max(Math.round(sent.seconds), 0), 4 * 3600)
     await env.DB.prepare("UPDATE views SET seconds = MAX(COALESCE(seconds, 0), ?) WHERE id = ?").bind(seconds, sent.id).run()
-  } else if (sent.kind === "click" && SITES[from.hostname]?.clicks !== false) {
+  } else if (sent.kind === "click") {
     const label = cut(sent.label, 100) ?? cut(sent.href, 100)
     if (label) {
       await env.DB.prepare(
@@ -148,7 +146,7 @@ async function page(request, env, ctx, site) {
   if (policy) {
     out.headers.set("Content-Security-Policy", policy.replace(/script-src (?![^;]*'self')/, "script-src 'self' "))
   }
-  const tag = `<script defer src="/_v/visit.js"${site.clicks === false ? ' data-clicks="off"' : ""}></script>`
+  const tag = '<script defer src="/_v/visit.js"></script>'
   return new HTMLRewriter().on("head", { element: (head) => void head.append(tag, { html: true }) }).transform(out)
 }
 
