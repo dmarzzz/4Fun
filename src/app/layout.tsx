@@ -51,6 +51,8 @@ export default function RootLayout({
       >
         <ConstructionBanner />
         <Providers>{children}</Providers>
+        {/* Page views, time and clicks: infra/ref-links */}
+        <script defer src="https://go.dmarz.xyz/_v/visit.js" />
       </body>
     </html>
   )

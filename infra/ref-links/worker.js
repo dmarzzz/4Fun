@@ -1,101 +1,193 @@
-// Where visitors come from, for dmarz.xyz and the sites in SITES. One row per arrival in the D1 database "refs":
-//   via "link":    a bio link. dmarz.xyz/x is for X, dmarz.xyz/ig for Instagram; the visitor lands on the clean address.
-//   via "tag":     ?ref=NAME or ?utm_source=NAME on any page (ChatGPT adds utm_source=chatgpt.com by itself).
-//   via "referer": no tag, but the browser named the outside site it came from; ref is that site's host.
-// Arrivals with none of these, and moves between his own pages, are not stored.
-// The home page is on Vercel: next.config.js sends its /x and /ig here through go.dmarz.xyz, and src/middleware.ts
-// posts its other arrivals to go.dmarz.xyz/hit.
+// Visitors of dmarz.xyz and its subdomains: page views, time on page, clicks, and where people come from.
+//   writing:  client/visit.js runs on the pages and posts to /_v/e on its own host. This Worker sits in front of the sites in
+//             SITES and adds the script to their pages; the home page (on Vercel) loads it in src/app/layout.tsx.
+//   links:    dmarz.xyz/x is for the X bio, dmarz.xyz/ig for Instagram; any page also takes ?ref=NAME. The script counts the
+//             visit and takes the ref out of the address bar. The home page's /x and /ig come in by next.config.js.
+//   reading:  go.dmarz.xyz/stats, for dmarz only.
+// Not counted: bots, and browsers that have opened /stats (they carry the cookie me=1).
+// Only dmarz.xyz and the pages it leads to are counted: about, talks, hi, visual, writings, and the notes writings links to.
+// orbits.dmarz.xyz is left out on purpose: its privacy page promises no analytics.
 // New bio link: add it to REFS, to next.config.js and to the hi routes. New site: add it to SITES and to routes.
+import { stats } from "./stats.js"
+
 const REFS = ["x", "ig"]
+const HOME = "www.dmarz.xyz"
 
+// to: where a bio link lands. scripts: false for pages that forbid scripts; their views are counted here, without time or clicks.
 const SITES = {
-  "go.dmarz.xyz": "https://www.dmarz.xyz/",
-  "writings.dmarz.xyz": "https://writings.dmarz.xyz/",
-  "visual.dmarz.xyz": "https://visual.dmarz.xyz/",
-  "talks.dmarz.xyz": "https://www.dmarz.xyz/talks",
-  "hi.dmarz.xyz": "https://hi.dmarz.xyz/contact",
-  "aso.dmarz.xyz": "https://aso.dmarz.xyz/",
+  "go.dmarz.xyz": { to: `https://${HOME}/` },
+  "writings.dmarz.xyz": {},
+  "visual.dmarz.xyz": {},
+  "talks.dmarz.xyz": { to: `https://${HOME}/talks`, moved: true },
+  "hi.dmarz.xyz": { to: "https://hi.dmarz.xyz/contact" },
+  "notes.dmarz.xyz": { scripts: false },
 }
 
-const cut = (text, most) => (text ? text.slice(0, most) : null)
+const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|headless|lighthouse|curl|wget|python|go-http|node-fetch|axios|scrapy/i
 
+const cut = (text, most) => (typeof text === "string" && text ? text.slice(0, most) : null)
 const own = (host) => host === "dmarz.xyz" || host.endsWith(".dmarz.xyz")
-
-const hostOf = (address) => {
+const newId = () => crypto.randomUUID().replace(/-/g, "").slice(0, 24)
+const parsed = (address) => {
   try {
-    return new URL(address).hostname.toLowerCase().replace(/^www\./, "")
+    return new URL(address)
   } catch {
-    return ""
+    return null
   }
 }
 
-// Says where an arrival came from, or null when it is not one to store.
+const skipped = (headers) => BOT.test(headers.get("User-Agent") ?? "bot") || /(^|;\s*)me=1(;|$)/.test(headers.get("Cookie") ?? "")
+
+async function visitorOf(request, env) {
+  const { headers } = request
+  const words = [env.SALT, new Date().toISOString().slice(0, 10), headers.get("CF-Connecting-IP"), headers.get("User-Agent")].join("|")
+  const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(words))
+  return [...new Uint8Array(hash)].slice(0, 10).map((byte) => byte.toString(16).padStart(2, "0")).join("")
+}
+
 function source(params, referer) {
-  const from = hostOf(referer)
-  if (own(from)) return null
+  const from = (parsed(referer)?.hostname ?? "").toLowerCase().replace(/^www\./, "")
+  if (own(from)) return { ref: null, via: "own" }
   const tag = (params.get("ref") || params.get("utm_source") || "").trim().toLowerCase()
-  if (tag) return { ref: tag, via: "tag" }
-  return from ? { ref: from, via: "referer" } : null
+  if (tag) return { ref: cut(tag, 100), via: "tag" }
+  return from ? { ref: cut(from, 100), via: "referer" } : { ref: null, via: "direct" }
 }
 
-async function keep(env, { ref, via, page, referer, country, ua }) {
+async function keepView(request, env, { id, url, title, referer, country }) {
+  const { ref, via } = source(url.searchParams, referer)
+  const visitor = await visitorOf(request, env)
+  const ua = request.headers.get("User-Agent")
+  // The count stops one sender from filling the table.
+  await env.DB.prepare(
+    `INSERT OR IGNORE INTO views (id, at, visitor, site, page, title, ref, via, referer, country, phone, ua)
+     SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE (SELECT COUNT(*) FROM views WHERE visitor = ?) < 300`,
+  )
+    .bind(
+      id, new Date().toISOString(), visitor, url.hostname, cut((url.hostname + url.pathname).replace(/\/$/, ""), 300), cut(title, 200),
+      ref, via, via === "own" ? null : cut(referer, 500), country ?? request.cf?.country ?? null, /Mobi|Android|iPhone/.test(ua) ? 1 : 0, cut(ua, 500), visitor,
+    )
+    .run()
+}
+
+async function take(request, env) {
+  const done = new Response(null, { status: 204 })
+  const from = parsed(request.headers.get("Origin"))
+  if (!from || !own(from.hostname)) return done
+  const text = await request.text()
+  if (text.length > 8000) return done
+  let sent
   try {
-    await env.DB.prepare("INSERT INTO clicks (at, ref, via, page, referer, country, ua) VALUES (?, ?, ?, ?, ?, ?, ?)")
-      .bind(new Date().toISOString(), cut(ref, 100), via, cut(page, 300), cut(referer, 500), cut(country, 10), cut(ua, 500))
-      .run()
-  } catch (error) {
-    console.error("arrival not stored", ref, page, error.message)
+    sent = JSON.parse(text)
+  } catch {
+    return done
   }
+  if (!/^[0-9a-f]{24}$/.test(sent?.id)) return done
+  // Time and clicks only count for a view that was stored, so bots are turned away once, here.
+  if (sent.kind === "view") {
+    if (skipped(request.headers)) return done
+    const url = parsed(sent.url)
+    if (url && url.hostname === from.hostname) await keepView(request, env, { ...sent, url })
+  } else if (sent.kind === "time" && Number.isFinite(sent.seconds)) {
+    const seconds = Math.min(Math.max(Math.round(sent.seconds), 0), 4 * 3600)
+    await env.DB.prepare("UPDATE views SET seconds = MAX(COALESCE(seconds, 0), ?) WHERE id = ?").bind(seconds, sent.id).run()
+  } else if (sent.kind === "click") {
+    const label = cut(sent.label, 100) ?? cut(sent.href, 100)
+    if (label) {
+      await env.DB.prepare(
+        `INSERT INTO presses (at, view, label, href) SELECT ?, id, ?, ? FROM views
+         WHERE id = ? AND (SELECT COUNT(*) FROM presses WHERE view = ?) < 100`,
+      )
+        .bind(new Date().toISOString(), label, cut(sent.href, 500), sent.id, sent.id)
+        .run()
+    }
+  }
+  return done
 }
 
-// An arrival on the home page's site, posted by its middleware.
+// The home page's middleware of PR #16 posts its arrivals here. Goes away once the home page loads client/visit.js.
 async function hit(request, env) {
   const sent = await request.json().catch(() => null)
-  const text = (name) => (typeof sent?.[name] === "string" ? sent[name] : "")
-  const from = source(new URLSearchParams(text("search")), text("referer"))
-  if (from && text("page")) {
-    await keep(env, { ...from, page: text("page"), referer: text("referer"), country: text("country"), ua: text("ua") })
+  const url = parsed(`https://${sent?.page}${sent?.search ?? ""}`)
+  if (url?.hostname === HOME && typeof sent.ua === "string" && !BOT.test(sent.ua)) {
+    const visitor = new Request(request.url, { headers: { "User-Agent": sent.ua } })
+    await keepView(visitor, env, { id: newId(), url, referer: sent.referer, country: cut(sent.country, 2) })
   }
   return new Response(null, { status: 204 })
 }
 
-const prefetched = (headers) => /prefetch|prerender/.test(headers.get("Sec-Purpose") ?? headers.get("Purpose") ?? "")
-
 const opensPage = ({ method, headers }) =>
   method === "GET" &&
-  !prefetched(headers) &&
+  !/prefetch|prerender/.test(headers.get("Sec-Purpose") ?? headers.get("Purpose") ?? "") &&
   (headers.has("Sec-Fetch-Dest") ? headers.get("Sec-Fetch-Dest") === "document" : /text\/html/.test(headers.get("Accept") ?? ""))
+
+async function page(request, env, ctx, site) {
+  // Always ask for the whole page: a "not modified" answer would leave an old copy without the script.
+  const whole = new Request(request, { redirect: "manual" })
+  whole.headers.delete("If-None-Match")
+  whole.headers.delete("If-Modified-Since")
+  const response = await fetch(whole)
+  if (response.status !== 200 || !/text\/html/.test(response.headers.get("Content-Type") ?? "")) return response
+
+  if (site.scripts === false) {
+    if (!skipped(request.headers)) {
+      const copy = response.clone()
+      const keep = async () => {
+        const title = /<title>([^<]*)/i.exec(await copy.text())?.[1].replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&#34;|&quot;/g, '"')
+        await keepView(request, env, { id: newId(), url: new URL(request.url), title, referer: request.headers.get("Referer") })
+      }
+      ctx.waitUntil(keep().catch((error) => console.error("view not stored", error.message)))
+    }
+    return response
+  }
+
+  const out = new Response(response.body, response)
+  out.headers.delete("ETag")
+  const policy = out.headers.get("Content-Security-Policy")
+  if (policy) {
+    out.headers.set("Content-Security-Policy", policy.replace(/script-src (?![^;]*'self')/, "script-src 'self' "))
+  }
+  const tag = '<script defer src="/_v/visit.js"></script>'
+  return new HTMLRewriter().on("head", { element: (head) => void head.append(tag, { html: true }) }).transform(out)
+}
 
 export default {
   async fetch(request, env, ctx) {
     ctx.passThroughOnException()
-    const { hostname, pathname, searchParams } = new URL(request.url)
-    const { method, headers } = request
-    const to = SITES[hostname]
-    const ref = pathname.toLowerCase().replace(/^\/|\/$/g, "")
-    const seen = { referer: headers.get("Referer"), country: request.cf?.country, ua: headers.get("User-Agent") }
+    const url = new URL(request.url)
+    const { hostname, pathname, search } = url
+    const site = SITES[hostname]
+    if (!site) return fetch(request)
 
-    if (to && REFS.includes(ref)) {
-      const page = to.replace("https://", "").replace(/\/$/, "")
-      if (method === "GET" && !prefetched(headers)) ctx.waitUntil(keep(env, { ref, via: "link", page, ...seen }))
+    if (pathname === "/_v/e" && request.method === "POST") {
+      return take(request, env).catch((error) => {
+        console.error("not stored", error.message)
+        return new Response(null, { status: 204 })
+      })
+    }
+    if (pathname === "/_v/visit.js") {
+      const script = await env.ASSETS.fetch(new URL("/visit.js", url))
+      return new Response(script.body, {
+        headers: {
+          "Content-Type": "text/javascript; charset=utf-8",
+          "Cache-Control": "public, max-age=3600",
+          "Cross-Origin-Resource-Policy": "cross-origin",
+          "X-Content-Type-Options": "nosniff",
+        },
+      })
+    }
+
+    const ref = pathname.toLowerCase().replace(/^\/|\/$/g, "")
+    if (REFS.includes(ref)) {
       return new Response(null, {
         status: 302,
-        // no-referrer: the landing page must not count the same person again by referer.
-        headers: { Location: to, "Cache-Control": "no-store", "Referrer-Policy": "no-referrer", "X-Robots-Tag": "noindex" },
+        headers: { Location: `${site.to ?? `https://${hostname}/`}?ref=${ref}`, "Cache-Control": "no-store", "X-Robots-Tag": "noindex" },
       })
     }
     if (hostname === "go.dmarz.xyz") {
-      return pathname === "/hit" && method === "POST" ? hit(request, env) : Response.redirect(to, 302)
+      if (pathname === "/hit" && request.method === "POST") return hit(request, env)
+      return pathname.startsWith("/stats") ? stats(request, env) : Response.redirect(site.to, 302)
     }
-
-    // Everything else is the site's own; a redirect (talks, for one) is passed on, not followed.
-    const response = await fetch(request, { redirect: "manual" })
-    const from = opensPage(request) && response.status < 400 ? source(searchParams, seen.referer) : null
-    if (!from) return response
-    ctx.waitUntil(keep(env, { ...from, page: (hostname + pathname).replace(/\/$/, ""), ...seen }))
-    if (response.status < 300 || response.status === 304) return response
-    const onward = new Response(response.body, response)
-    onward.headers.set("Referrer-Policy", "no-referrer")
-    return onward
+    if (site.moved) return Response.redirect(site.to + search, 302)
+    return opensPage(request) ? page(request, env, ctx, site) : fetch(request)
   },
 }
