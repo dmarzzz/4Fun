@@ -1,8 +1,53 @@
 import React from 'react';
 
+// The about page's centre: two paragraphs about him, then the poem that was here before them, then where to find him.
+// Every fact in the paragraphs was checked against the piece it links to; the list of chains is his own.
+
+const away = { target: "_blank", rel: "noopener noreferrer" };
+const link = "underline underline-offset-4 decoration-1";
+
+const CHAINS: { name: string; href?: string }[] = [
+  { name: "Ethereum", href: "https://ethresear.ch/t/state-lock-auctions-towards-collaborative-block-building/18558" },
+  { name: "the OP Stack", href: "https://github.com/ethereum-optimism/design-docs/blob/main/protocol/external-block-production.md" },
+  { name: "Unichain", href: "https://web.archive.org/web/2025/https://docs.unichain.org/whitepaper.pdf" },
+  { name: "Base", href: "https://github.com/flashbots/rollup-boost/blob/main/specs/flashblocks.md" },
+  { name: "World Chain", href: "https://world.org/blog/announcements/priority-blockspace-launches-for-13-million-humans-on-world-chain-mainnet" },
+  { name: "Monad" },
+  { name: "pod", href: "https://hackmd.io/@dmarz/H12ZbejR3" },
+];
+
 const AboutParagraph = () => (
   <div className="about-paragraph-container">
     <p className="about-paragraph">
+      I design systems for participants who will game every rule they are given. I led L2 product and then the
+      protocol team at Flashbots, and helped design seven chains:{" "}
+      {CHAINS.map((c, i) => (
+        <React.Fragment key={c.name}>
+          {i === CHAINS.length - 1 ? " and " : i > 0 ? ", " : ""}
+          {c.href ? (
+            <a className={link} href={c.href} {...away}>
+              {c.name}
+            </a>
+          ) : (
+            c.name
+          )}
+        </React.Fragment>
+      ))}
+      . Now I build{" "}
+      <a className={link} href="https://github.com/dmarzzz/OpenSwarm" {...away}>
+        OpenSwarm
+      </a>
+      , a runtime for experiments with many AI agents, and study what agents do to rules. In one study, 180 agents ran
+      businesses in 60 markets under an antitrust rule that counted firms. In 55 of the 60, the leader opened a second
+      firm to dodge it.
+    </p>
+    <p className="about-paragraph" style={{ paddingTop: 0 }}>
+      My goal was to help enable permissionless markets. Then I wanted to unlock intelligence at scale. Lastly I hope
+      to free our minds of these prison walls, or skulls, at least that&apos;s what they call it. I&apos;m a
+      first-generation immigrant who wants to leave the world a better place than I found it. I&apos;m also a
+      performance artist. The character I play is a painter.
+    </p>
+    <p className="about-paragraph" style={{ color: "#F73A8F" }}>
         In fields where wire blossoms grow, behold the dawn of gears,
         Where machines hum, whispering in poets` ears.
         Oh, the great cybernetic tapestry woven with electric threads,
@@ -18,9 +63,10 @@ As we navigate the digital surge, our collective dreams take flight,
 uniting flesh and circuit in the dawn’s emerging light.
     </p>
     <ul className="about-list">
-      <li><a href="https://twitter.com/_danielmarzec"> &#x2B50; twitter :) </a></li>
-      <li><a href="https://www.linkedin.com/in/danielmarzec/"> &#x2B50; linkedin :( </a></li>
-      <li><a href="https://www.instagram.com/dan_marzec/"> &#x2B50; instagram :) </a></li>
+      <li><a href="https://x.com/DistributedMarz" {...away}> &#x2B50; x :) </a></li>
+      <li><a href="https://github.com/dmarzzz" {...away}> &#x2B50; github :) </a></li>
+      <li><a href="https://www.linkedin.com/in/danielmarzec/" {...away}> &#x2B50; linkedin :( </a></li>
+      <li><a href="https://www.instagram.com/dan_marzec/" {...away}> &#x2B50; instagram :) </a></li>
     </ul>
   </div>
 );
