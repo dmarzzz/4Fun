@@ -34,8 +34,8 @@ html:has(.aboutpg) { background: #03050a; }
 .aboutpg .ab-crumb a:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
 
 /* the claim, one line under it, then four labelled facts on one rule */
-.aboutpg .ab-claim { margin: 56px 0 0; max-width: 24ch; font-size: clamp(27px, 4.1vw, 50px); line-height: 1.16; font-weight: 500; letter-spacing: -.01em; text-wrap: balance; }
-.aboutpg .ab-lede { margin: 26px 0 0; max-width: 52ch; color: var(--mid); font-size: clamp(16px, 1.5vw, 19px); line-height: 1.5; text-wrap: pretty; }
+.aboutpg .ab-claim { margin: 56px 0 0; max-width: 34ch; font-size: clamp(22px, 2.9vw, 36px); line-height: 1.22; font-weight: 500; letter-spacing: -.01em; text-wrap: balance; }
+.aboutpg .ab-lede { margin: 26px 0 0; max-width: 62ch; color: var(--mid); font-size: clamp(16px, 1.5vw, 19px); line-height: 1.5; text-wrap: pretty; }
 .aboutpg .ab-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gut); margin: 64px 0 0; border-top: 2px solid var(--ink); }
 .aboutpg .ab-fact { padding: 12px 0 0; }
 .aboutpg .ab-fact dt { color: var(--dim); font-size: 13px; line-height: 19px; }
@@ -61,8 +61,12 @@ html:has(.aboutpg) { background: #03050a; }
 .aboutpg .ab-out a:active b, .aboutpg .ab-out a:focus-visible b { background: var(--ink); color: var(--bg); text-decoration-color: transparent; }
 .aboutpg .ab-out a:focus-visible { outline: none; }
 
+/* under a told piece of work: where to inspect it */
+.aboutpg .ab-refs { justify-content: flex-start; gap: 0 3ch; max-width: none; margin-top: 18px; }
+.aboutpg .ab-refs a { min-height: 44px; }
+
 /* the last links: how to reach him, at reading size */
-.aboutpg .ab-reach { justify-content: flex-start; gap: 0 4ch; max-width: none; margin-top: 30px; font-size: 15px; }
+.aboutpg .ab-reach { justify-content: flex-start; gap: 0 4ch; max-width: none; margin-top: 44px; padding-top: 18px; border-top: 2px solid var(--ink); font-size: 15px; }
 .aboutpg .ab-reach a { min-height: 44px; }
 .aboutpg .ab-reach b { color: var(--ink); }
 
