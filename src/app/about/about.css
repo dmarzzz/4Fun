@@ -1,0 +1,82 @@
+/* The about page (page.tsx). Scoped to .aboutpg, classes prefixed ab-. Same ground, face and rules as the talks
+   list: the page sits on three equal columns, a row's name in the first and its line across the other two, with
+   the links to the work at the right edge. */
+html:has(.aboutpg) { background: #03050a; }
+.aboutpg {
+  --bg: #03050a;
+  --ink: #e8eaed;
+  --mid: #b3bac5;
+  --dim: #8a93a1;
+  --rule: color-mix(in srgb, var(--dim) 40%, transparent);
+  --pad: clamp(20px, 5.5vw, 88px);
+  --gut: clamp(20px, 2.6vw, 40px);
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 40px max(var(--pad), env(safe-area-inset-right)) calc(120px + env(safe-area-inset-bottom)) max(var(--pad), env(safe-area-inset-left));
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 22px;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+.aboutpg a { color: inherit; text-decoration: none; }
+.aboutpg .ab-wrap { max-width: 1240px; margin: 0 auto; }
+/* globals.css makes every main a centred flex column a screen tall */
+.aboutpg main { display: block; min-height: 0; }
+
+/* top: the path home */
+.aboutpg .ab-crumb { margin: 0; color: var(--ink); font-weight: 500; }
+.aboutpg .ab-crumb a { display: inline-block; padding: 12px 0; color: var(--dim); font-weight: 400; }
+@media (hover: hover) { .aboutpg .ab-crumb a:hover { color: var(--ink); } }
+.aboutpg .ab-crumb a:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+
+/* the claim, one line under it, then four labelled facts on one rule */
+.aboutpg .ab-claim { margin: 56px 0 0; max-width: 24ch; font-size: clamp(27px, 4.1vw, 50px); line-height: 1.16; font-weight: 500; letter-spacing: -.01em; text-wrap: balance; }
+.aboutpg .ab-lede { margin: 26px 0 0; max-width: 52ch; color: var(--mid); font-size: clamp(16px, 1.5vw, 19px); line-height: 1.5; text-wrap: pretty; }
+.aboutpg .ab-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gut); margin: 64px 0 0; border-top: 2px solid var(--ink); }
+.aboutpg .ab-fact { padding: 12px 0 0; }
+.aboutpg .ab-fact dt { color: var(--dim); font-size: 13px; line-height: 19px; }
+.aboutpg .ab-fact dd { margin: 4px 0 0; text-wrap: pretty; }
+
+/* a part: its heading on a heavy rule, then a statement or rows */
+.aboutpg .ab-part { padding-top: 88px; }
+.aboutpg .ab-head { margin: 0; padding: 0 0 10px; border-bottom: 2px solid var(--ink); color: var(--dim); font-size: inherit; font-weight: 400; }
+.aboutpg .ab-say { margin: 22px 0 0; max-width: 62ch; font-size: clamp(16px, 1.45vw, 18px); line-height: 1.6; text-wrap: pretty; }
+.aboutpg .ab-say + .ab-say { margin-top: 16px; }
+
+.aboutpg .ab-row { display: grid; grid-template-columns: calc(100% / 3 - var(--gut)) minmax(0, 1fr) auto; column-gap: var(--gut); align-items: start; padding: 16px 0 17px; border-top: 1px solid var(--rule); }
+.aboutpg .ab-row:first-child { border-top: 0; }
+.aboutpg .ab-name { margin: 0; font-size: 17px; line-height: 24px; font-weight: 500; }
+.aboutpg .ab-line { margin: 0; max-width: 60ch; color: var(--mid); line-height: 23px; text-wrap: pretty; }
+.aboutpg .ab-out { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 2.5ch; margin: 0; max-width: 30ch; font-size: 13px; }
+.aboutpg .ab-out:empty { display: none; }
+.aboutpg .ab-out a { display: inline-flex; align-items: center; min-height: 24px; white-space: nowrap; }
+.aboutpg .ab-out b { margin: -1px -.5ch; padding: 1px .5ch; font-weight: 400; text-decoration: underline; text-decoration-color: var(--dim); text-underline-offset: 4px; }
+@media (hover: hover) {
+  .aboutpg .ab-out a:hover b { background: var(--ink); color: var(--bg); text-decoration-color: transparent; }
+}
+.aboutpg .ab-out a:active b, .aboutpg .ab-out a:focus-visible b { background: var(--ink); color: var(--bg); text-decoration-color: transparent; }
+.aboutpg .ab-out a:focus-visible { outline: none; }
+
+/* the last links: how to reach him, at reading size */
+.aboutpg .ab-reach { justify-content: flex-start; gap: 0 4ch; max-width: none; margin-top: 30px; font-size: 15px; }
+.aboutpg .ab-reach a { min-height: 44px; }
+.aboutpg .ab-reach b { color: var(--ink); }
+
+/* too narrow for three columns: the name sits over its line, the links under it */
+@media (max-width: 900px) {
+  .aboutpg .ab-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 14px; }
+  .aboutpg .ab-row { display: block; padding: 18px 0 14px; }
+  .aboutpg .ab-line { margin-top: 6px; }
+  .aboutpg .ab-out { justify-content: flex-start; max-width: none; margin-top: 4px; }
+  .aboutpg .ab-out a { min-height: 44px; }
+}
+@media (max-width: 640px) {
+  .aboutpg { padding-top: max(26px, env(safe-area-inset-top)); }
+  .aboutpg .ab-claim { margin-top: 36px; }
+  .aboutpg .ab-facts { grid-template-columns: minmax(0, 1fr); margin-top: 44px; }
+  .aboutpg .ab-part { padding-top: 64px; }
+}
