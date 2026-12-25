@@ -1,7 +1,7 @@
 import React from 'react';
 
-// The about page's centre: two paragraphs about him, then the poem that was here before them, then where to find him.
-// Every fact in the paragraphs was checked against the piece it links to; the list of chains is his own.
+// The about page's centre: two paragraphs about him in his own terms, then the poem, then where to find him.
+// The list of chains is his own; each links to the piece of that chain's design that carries his name or work.
 
 const away = { target: "_blank", rel: "noopener noreferrer" };
 const link = "underline underline-offset-4 decoration-1";
@@ -19,8 +19,8 @@ const CHAINS: { name: string; href?: string }[] = [
 const AboutParagraph = () => (
   <div className="about-paragraph-container">
     <p className="about-paragraph">
-      I design systems for participants who will game every rule they are given. I led L2 product and then the
-      protocol team at Flashbots, and helped design seven chains:{" "}
+      Daniel Marzec is a technical research and product leader specializing in adversarial distributed systems,
+      autonomous agent coordination and verifiable computation. He has helped design seven chains:{" "}
       {CHAINS.map((c, i) => (
         <React.Fragment key={c.name}>
           {i === CHAINS.length - 1 ? " and " : i > 0 ? ", " : ""}
@@ -33,19 +33,15 @@ const AboutParagraph = () => (
           )}
         </React.Fragment>
       ))}
-      . Now I build{" "}
-      <a className={link} href="https://github.com/dmarzzz/OpenSwarm" {...away}>
-        OpenSwarm
-      </a>
-      , a runtime for experiments with many AI agents, and study what agents do to rules. In one study, 180 agents ran
-      businesses in 60 markets under an antitrust rule that counted firms. In 55 of the 60, the leader opened a second
-      firm to dodge it.
+      . He goes extremely deep on any topic, brings together experts to push boundaries, and guides teams to deliver
+      outcomes. He brings empathy to product development and to building teams, and the people who work with him say
+      he is generative and that he gets things done.
     </p>
     <p className="about-paragraph" style={{ paddingTop: 0 }}>
-      My goal was to help enable permissionless markets. Then I wanted to unlock intelligence at scale. Lastly I hope
-      to free our minds of these prison walls, or skulls, at least that&apos;s what they call it. I&apos;m a
-      first-generation immigrant who wants to leave the world a better place than I found it. I&apos;m also a
-      performance artist. The character I play is a painter.
+      His first goal was to help enable permissionless markets. Then he wanted to unlock intelligence at scale. Lastly
+      he hopes to free our minds of these prison walls, or skulls, at least that&apos;s what they call it. He is a
+      first-generation immigrant who wants to leave the world a better place than he found it. He is also a
+      performance artist. The character he plays is a painter.
     </p>
     <p className="about-paragraph" style={{ color: "#F73A8F" }}>
         In fields where wire blossoms grow, behold the dawn of gears,
