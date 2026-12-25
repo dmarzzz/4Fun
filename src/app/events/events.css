@@ -1,0 +1,69 @@
+/* The events page (page.tsx). Scoped to .events. Same ground, face and rows as the talks list. */
+html:has(.events) { background: #03050a; }
+.events {
+  --bg: #03050a;
+  --ink: #e8eaed;
+  --dim: #7f8896;
+  --soft: #b4bac4;
+  --amber: #f2b661;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 80px max(24px, env(safe-area-inset-right)) calc(110px + env(safe-area-inset-bottom)) max(clamp(28px, 9vw, 130px), env(safe-area-inset-left));
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 22px;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+.events a { color: inherit; text-decoration: none; }
+.events .ev-crumb { margin: 0; padding-bottom: 36px; color: var(--dim); }
+.events .ev-crumb a { display: inline-block; padding: 12px 0; }
+@media (hover: hover) { .events .ev-crumb a:hover { color: var(--ink); } }
+.events .ev-crumb a:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+.events .ev-list { display: block; min-height: 0; max-width: 78ch; }
+
+/* the two halves of the page */
+.events .ev-head { margin: 0; padding: 0 0 10px; font-size: inherit; font-weight: 500; }
+.events .ev-past { padding-top: 76px; }
+.events .ev-none { margin: 0; padding: 14px 0; border-top: 2px solid var(--ink); color: var(--dim); }
+
+/* who I am at the event: a filled tag when I host it, a quiet word when I only go */
+.events .ev-role { color: var(--dim); font-size: 13px; white-space: nowrap; }
+.events .ev-role.ev-host { padding: 0 .7ch; background: var(--ink); color: var(--bg); font-weight: 500; }
+.events .ev-facts { display: block; color: var(--dim); font-size: 13px; }
+.events .ev-title b { margin: -1px -.5ch; padding: 1px .5ch; font-weight: 500; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.events .ev-going .ev-title b { color: var(--soft); font-weight: 400; }
+
+/* upcoming: the day on its own line, the name large */
+.events .ev-next { display: grid; grid-template-columns: 1fr auto; column-gap: 2ch; align-items: baseline; padding: 18px 0 20px; border-top: 1px solid color-mix(in srgb, var(--dim) 45%, transparent); }
+.events .ev-head + .ev-next { border-top: 2px solid var(--ink); }
+.events .ev-next .ev-when { grid-column: 1 / -1; padding-bottom: 6px; color: var(--dim); font-size: 13px; }
+.events .ev-next .ev-when.ev-soon { color: var(--amber); }
+.events .ev-next .ev-title { font-size: clamp(20px, 1.8vw, 24px); line-height: 1.3; }
+.events .ev-next .ev-facts { grid-column: 1 / -1; padding-top: 5px; }
+
+/* past: one row each, newest first, under its year */
+.events .ev-year { margin: 0; padding: 34px 0 10px 11ch; color: var(--dim); font-size: inherit; font-weight: 400; }
+.events .ev-head + section .ev-year { padding-top: 6px; }
+.events .ev-row { display: grid; grid-template-columns: 11ch 1fr auto; align-items: baseline; min-height: 46px; padding: 11px 0; border-top: 1px solid color-mix(in srgb, var(--dim) 45%, transparent); }
+.events .ev-year + .ev-row { border-top: 2px solid var(--ink); }
+.events .ev-row .ev-date { color: var(--dim); }
+.events .ev-row .ev-role { margin-left: 2ch; }
+
+/* the row you are on: its name becomes a tag, as on the home page */
+@media (hover: hover) { .events a:hover .ev-title b { background: var(--ink); color: var(--bg); } }
+.events a.ev-row:active .ev-title b, .events a.ev-row:focus-visible .ev-title b,
+.events a.ev-next:active .ev-title b, .events a.ev-next:focus-visible .ev-title b { background: var(--ink); color: var(--bg); }
+.events a.ev-row:focus-visible, .events a.ev-next:focus-visible { outline: none; }
+
+@media (max-width: 640px) {
+  .events { padding-top: max(28px, env(safe-area-inset-top)); }
+  .events .ev-past { padding-top: 56px; }
+  .events .ev-year { padding-left: 0; }
+  .events .ev-row { grid-template-columns: 1fr auto; }
+  .events .ev-row .ev-date { grid-column: 1 / -1; font-size: 13px; line-height: 18px; }
+  .events .ev-row .ev-role { align-self: start; }
+}

@@ -52,6 +52,11 @@ html, body {
   overflow-y: auto;
 }
 
+/* The talks and events pages are longer than the window. With html and body both held at the window's height and
+   both scrolling, the page scrolled twice and ran off the top into empty space; on these two only the window scrolls. */
+html:has(.talks), html:has(.talks) body,
+html:has(.events), html:has(.events) body { height: auto; }
+
 body {
   color: #ffffff;
   /* color: rgb(var(--foreground-rgb)); */
