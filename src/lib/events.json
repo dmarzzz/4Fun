@@ -2,10 +2,10 @@
   {
     "title": "LOCALHOST",
     "kind": "hackathon",
-    "date": "2027-01",
+    "date": "2027-01-23",
     "end": null,
-    "time": null,
-    "place": "New York, NY",
+    "time": "09:00",
+    "place": "The School, Brooklyn, NY",
     "role": "host",
     "with": null,
     "url": "https://localhostai.nyc"
