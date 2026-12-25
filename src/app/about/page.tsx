@@ -5,7 +5,7 @@ import "./about.css"
 // The about page. Same ground and face as the talks list (about.css).
 //
 // Written in the third person. Top to bottom the page holds more as it goes: the path, who he is in one sentence,
-// the problem he works on, four labelled facts; then one piece of production work and one piece of research, each
+// a short account of him (the chains, how he works, what he is after), four labelled facts; then one piece of production work and one piece of research, each
 // told as a decision about who gets to act; then the question he is still on; then the rest of the work as rows.
 //
 // The verbs are exact on purpose: he co-authored a design and proposed a dry run, teams deployed, a project reports
@@ -15,15 +15,39 @@ import "./about.css"
 
 const CLAIM =
   "Daniel Marzec is a technical research and product leader specializing in adversarial distributed systems, autonomous agent coordination and verifiable computation."
-const LEDE =
-  "He works on how independent participants coordinate when they have different incentives and limited reasons to trust each other. At Flashbots those were block builders and rollup operators. Now they are AI agents."
-
 export const metadata = {
   title: "dmarz/about",
   description: CLAIM,
 }
 
 type Out = { name: string; href: string }
+
+// The opening, under the claim. A paragraph is a run of plain text and links. The chains are his own list; each
+// links to the piece of that chain's design that carries his name or his work, and Monad has no public piece.
+const INTRO: (string | Out)[][] = [
+  [
+    "He has helped design seven chains: ",
+    { name: "Ethereum", href: "https://ethresear.ch/t/state-lock-auctions-towards-collaborative-block-building/18558" },
+    ", the ",
+    { name: "OP Stack", href: "https://github.com/ethereum-optimism/design-docs/blob/main/protocol/external-block-production.md" },
+    ", ",
+    { name: "Unichain", href: "https://web.archive.org/web/2025/https://docs.unichain.org/whitepaper.pdf" },
+    ", ",
+    { name: "Base", href: "https://github.com/flashbots/rollup-boost/blob/main/specs/flashblocks.md" },
+    ", ",
+    { name: "World Chain", href: "https://world.org/blog/announcements/priority-blockspace-launches-for-13-million-humans-on-world-chain-mainnet" },
+    ", Monad and ",
+    { name: "pod", href: "https://hackmd.io/@dmarz/H12ZbejR3" },
+    ". He now brings the same question to AI agents: how independent participants coordinate when they have different incentives and limited reasons to trust each other.",
+  ],
+  [
+    "He can go extremely deep on any topic, bring together experts to push boundaries, and guide teams to deliver outcomes. He brings empathy to product development and to building teams. People who have worked with him say he is generative and that he gets things done.",
+  ],
+  [
+    "He is a first-generation immigrant who wants to leave the world a better place than he found it. His first goal was to help enable permissionless markets. Then he wanted to unlock intelligence at scale. Last, he hopes to free our minds from these prison walls, or skulls, at least that's what they call them.",
+  ],
+  ["He is also a performance artist. The character he plays is a painter."],
+]
 type Row = { name: string; line: string; out?: Out[] }
 type Story = { head: string; say: string[]; out: Out[] }
 
@@ -32,7 +56,7 @@ const OPENSWARM = "https://github.com/dmarzzz/OpenSwarm/blob/bc9164b9f72e634dcc4
 const FACTS: { label: string; value: string }[] = [
   { label: "known as", value: "dmarz" },
   { label: "at Flashbots", value: "Head of L2 Product, then Protocol Team Lead" },
-  { label: "chains co-designed", value: "World Chain, OP Stack, Unichain, Ethereum" },
+  { label: "now", value: "multi-agent systems, confidential compute, private infrastructure for agents" },
   { label: "based", value: "New York" },
 ]
 
@@ -196,7 +220,13 @@ export default function About() {
         </header>
         <main>
           <h1 className="ab-claim">{CLAIM}</h1>
-          <p className="ab-lede">{LEDE}</p>
+          <div className="ab-intro">
+            {INTRO.map((bits, i) => (
+              <p className="ab-lede" key={i}>
+                {bits.map((b) => (typeof b === "string" ? b : <Go key={b.href} o={b} />))}
+              </p>
+            ))}
+          </div>
           <dl className="ab-facts">
             {FACTS.map((f) => (
               <div className="ab-fact" key={f.label}>

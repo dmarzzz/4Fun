@@ -35,7 +35,16 @@ html:has(.aboutpg) { background: #03050a; }
 
 /* the claim, one line under it, then four labelled facts on one rule */
 .aboutpg .ab-claim { margin: 56px 0 0; max-width: 34ch; font-size: clamp(22px, 2.9vw, 36px); line-height: 1.22; font-weight: 500; letter-spacing: -.01em; text-wrap: balance; }
-.aboutpg .ab-lede { margin: 26px 0 0; max-width: 62ch; color: var(--mid); font-size: clamp(16px, 1.5vw, 19px); line-height: 1.5; text-wrap: pretty; }
+.aboutpg .ab-intro { margin-top: 30px; }
+.aboutpg .ab-lede { margin: 16px 0 0; max-width: 62ch; color: var(--mid); font-size: clamp(16px, 1.5vw, 19px); line-height: 1.5; text-wrap: pretty; }
+/* the first paragraph is the one to read; the chains in it are links */
+.aboutpg .ab-lede:first-child { margin-top: 0; color: var(--ink); }
+.aboutpg .ab-lede b { margin: -1px -.3ch; padding: 1px .3ch; font-weight: 400; text-decoration: underline; text-decoration-color: var(--dim); text-underline-offset: 4px; }
+@media (hover: hover) {
+  .aboutpg .ab-lede a:hover b { background: var(--ink); color: var(--bg); text-decoration-color: transparent; }
+}
+.aboutpg .ab-lede a:active b, .aboutpg .ab-lede a:focus-visible b { background: var(--ink); color: var(--bg); text-decoration-color: transparent; }
+.aboutpg .ab-lede a:focus-visible { outline: none; }
 .aboutpg .ab-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gut); margin: 64px 0 0; border-top: 2px solid var(--ink); }
 .aboutpg .ab-fact { padding: 12px 0 0; }
 .aboutpg .ab-fact dt { color: var(--dim); font-size: 13px; line-height: 19px; }
