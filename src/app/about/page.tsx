@@ -134,7 +134,8 @@ const PUBLIC: Row[] = [
 ]
 
 const NEXT = [
-  "I want to own the experimental systems for large agent teams: the runtime, the environments and the mechanisms, built next to the people who train the models.",
+  "Research engineering, as I once heard it put, is making the edge of possible a reality.",
+  "That is the work I want to own for large agent teams: the runtime, the environments and the mechanisms, built next to the people who train the models.",
   "The questions I care about are when another agent is worth its compute, which rules survive agents that profit from breaking them, and how agents with different owners work together without handing over their context, credentials or control.",
 ]
 
