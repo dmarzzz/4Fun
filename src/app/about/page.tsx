@@ -22,11 +22,13 @@ export const metadata = {
 
 type Out = { name: string; href: string }
 
-// The opening, under the claim. A paragraph is a run of plain text and links. The chains are his own list; each
-// links to the piece of that chain's design that carries his name or his work, and Monad has no public piece.
+// The opening, under the claim. A paragraph is a run of plain text and links. Its spine is his three goals in
+// order (markets, intelligence, minds): the chains are the proof of the first, the agent work is the second. Then
+// how he works, where he is from, and one line that is not about work. The chains are his own list; each links to
+// the piece of that chain's design that carries his name or his work, and Monad has no public piece.
 const INTRO: (string | Out)[][] = [
   [
-    "He has helped design seven chains: ",
+    "His first goal was to help enable permissionless markets. Toward it he helped design seven chains: ",
     { name: "Ethereum", href: "https://ethresear.ch/t/state-lock-auctions-towards-collaborative-block-building/18558" },
     ", the ",
     { name: "OP Stack", href: "https://github.com/ethereum-optimism/design-docs/blob/main/protocol/external-block-production.md" },
@@ -38,16 +40,22 @@ const INTRO: (string | Out)[][] = [
     { name: "World Chain", href: "https://world.org/blog/announcements/priority-blockspace-launches-for-13-million-humans-on-world-chain-mainnet" },
     ", Monad and ",
     { name: "pod", href: "https://hackmd.io/@dmarz/H12ZbejR3" },
-    ". He now brings the same question to AI agents: how independent participants coordinate when they have different incentives and limited reasons to trust each other.",
+    ".",
   ],
   [
-    "He can go extremely deep on any topic, bring together experts to push boundaries, and guide teams to deliver outcomes. He brings empathy to product development and to building teams. People who have worked with him say he is generative and that he gets things done.",
+    "His second is to unlock intelligence at scale. He builds ",
+    { name: "the runtime", href: "https://github.com/dmarzzz/OpenSwarm" },
+    " and the experiments for large teams of AI agents, where the question is the one the chains posed: how independent participants coordinate when they have different incentives and limited reasons to trust each other.",
+  ],
+  ["The last is to free our minds from these prison walls, or skulls, at least that's what they call them."],
+  [
+    "He goes deep enough on a problem to write the spec himself, brings together the experts it needs, and guides the team until the work ships. He builds products and teams with empathy. People who have worked with him say he is generative and that he gets things done.",
   ],
   [
-    "He is a first-generation immigrant who wants to leave the world a better place than he found it. His first goal was to help enable permissionless markets. Then he wanted to unlock intelligence at scale. Last, he hopes to free our minds from these prison walls, or skulls, at least that's what they call them.",
+    "He is a first-generation immigrant who wants to leave the world a better place than he found it. He is also a performance artist. The character he plays is a painter.",
   ],
-  ["He is also a performance artist. The character he plays is a painter."],
 ]
+
 type Row = { name: string; line: string; out?: Out[] }
 type Story = { head: string; say: string[]; out: Out[] }
 
