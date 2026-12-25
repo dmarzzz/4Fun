@@ -2,19 +2,12 @@ import Link from "next/link"
 import { plexMono } from "../../lib/fonts"
 import "./about.css"
 
-// The about page. Same ground and face as the talks list (about.css).
-//
-// Written in the third person. Top to bottom the page holds more as it goes: the path, who he is in one sentence,
-// a short account of him (the chains, how he works, what he is after), four labelled facts; then one piece of production work and one piece of research, each
-// told as a decision about who gets to act; then the question he is still on; then the rest of the work as rows.
-//
-// The verbs are exact on purpose: he co-authored a design and proposed a dry run, teams deployed, a project reports
-// its results, a draft proposes a method. Every fact is taken from the piece it links to (a design doc's author
-// line, an issue, a README, an organiser's page). Change a line only with its source open. Other people are roles
-// or organisations here, never names.
+// The about page, in the first person. Same ground and face as the talks list (about.css).
+// Top: the path and the contact links, one sentence, three goals each with its proof, and a ruled list of facts.
+// Then the agent work, the open question, Flashbots, more work as rows, and a closing line. Verbs are exact and
+// every fact comes from the piece it links to; other people are roles or organisations, never names.
 
-const CLAIM =
-  "Daniel Marzec is a technical research and product leader specializing in adversarial distributed systems, autonomous agent coordination and verifiable computation."
+const CLAIM = "I design systems for participants who will game every rule they are given."
 export const metadata = {
   title: "dmarz/about",
   description: CLAIM,
@@ -22,13 +15,12 @@ export const metadata = {
 
 type Out = { name: string; href: string }
 
-// The opening, under the claim. A paragraph is a run of plain text and links. Its spine is his three goals in
-// order (markets, intelligence, minds): the chains are the proof of the first, the agent work is the second. Then
-// how he works, where he is from, and one line that is not about work. The chains are his own list; each links to
-// the piece of that chain's design that carries his name or his work, and Monad has no public piece.
+// The opening, under the claim. A paragraph is a run of plain text and links. Its spine is the three goals in
+// order (markets, intelligence, minds), each followed at once by its proof. The chains are my own list; each links
+// to the piece of that chain's design that carries my name or my work, and Monad has no public piece.
 const INTRO: (string | Out)[][] = [
   [
-    "His first goal was to help enable permissionless markets. Toward it he helped design seven chains: ",
+    "My goal was to help enable permissionless markets. I helped design seven chains: ",
     { name: "Ethereum", href: "https://ethresear.ch/t/state-lock-auctions-towards-collaborative-block-building/18558" },
     ", the ",
     { name: "OP Stack", href: "https://github.com/ethereum-optimism/design-docs/blob/main/protocol/external-block-production.md" },
@@ -40,40 +32,68 @@ const INTRO: (string | Out)[][] = [
     { name: "World Chain", href: "https://world.org/blog/announcements/priority-blockspace-launches-for-13-million-humans-on-world-chain-mainnet" },
     ", Monad and ",
     { name: "pod", href: "https://hackmd.io/@dmarz/H12ZbejR3" },
-    ".",
+    ". On a chain, the rule everyone tries to game is the order of transactions.",
   ],
   [
-    "His second is to unlock intelligence at scale. He builds ",
-    { name: "the runtime", href: "https://github.com/dmarzzz/OpenSwarm" },
-    " and the experiments for large teams of AI agents, where the question is the one the chains posed: how independent participants coordinate when they have different incentives and limited reasons to trust each other.",
+    "Then I wanted to unlock intelligence at scale. I build ",
+    { name: "OpenSwarm", href: "https://github.com/dmarzzz/OpenSwarm" },
+    ", an open-source runtime for experiments with many AI agents, and I study what agents do to rules. In one study, 180 agents ran businesses in 60 markets under an antitrust rule that counted firms. In 55 of the 60, the leading agent opened a second firm to dodge it.",
   ],
-  ["The last is to free our minds from these prison walls, or skulls, at least that's what they call them."],
-  [
-    "He goes deep enough on a problem to write the spec himself, brings together the experts it needs, and guides the team until the work ships. He builds products and teams with empathy. People who have worked with him say he is generative and that he gets things done.",
-  ],
-  [
-    "He is a first-generation immigrant who wants to leave the world a better place than he found it. He is also a performance artist. The character he plays is a painter.",
-  ],
+  ["Lastly I hope to free our minds of these prison walls, or skulls, at least that's what they call it."],
 ]
 
-type Row = { name: string; line: string; out?: Out[] }
-type Story = { head: string; say: string[]; out: Out[] }
-
-const OPENSWARM = "https://github.com/dmarzzz/OpenSwarm/blob/bc9164b9f72e634dcc4281f98c00a21a98b8a22b"
-
+// Beside the opening: a label, then a number or a named thing.
 const FACTS: { label: string; value: string }[] = [
-  { label: "known as", value: "dmarz" },
+  { label: "role", value: "technical research and product leader" },
   { label: "at Flashbots", value: "Head of L2 Product, then Protocol Team Lead" },
-  { label: "now", value: "multi-agent systems, confidential compute, private infrastructure for agents" },
+  { label: "shipped to mainnet", value: "Rollup-Boost on Unichain and World Chain, Flashblocks on Base" },
+  { label: "OpenSwarm run", value: "50 agents, 3,039 model calls, replay matched" },
+  { label: "talk to me about", value: "multi-agent evaluations, agent runtimes and sandboxes, mechanism design, confidential compute" },
   { label: "based", value: "New York" },
 ]
 
+type Row = { name: string; line: string; out?: Out[] }
+type Story = { tag: string; head: string; say: string[]; out: Out[] }
+
+const OPENSWARM = "https://github.com/dmarzzz/OpenSwarm/blob/bc9164b9f72e634dcc4281f98c00a21a98b8a22b"
+
+// Each part: a label, a heading that names the result or the thing, the account, and where to check it. A caveat
+// sits inside its paragraph, never at the end of a part.
 const STORIES: Story[] = [
   {
-    head: "at Flashbots: who decides the next block",
+    tag: "AI agents",
+    head: "Agents that follow a rule and defeat it",
     say: [
-      "Daniel co-authored a design that lets operators of OP Stack chains change how their transactions get ordered without maintaining their own version of the network software. A sidecar, Rollup-Boost, asks an outside block builder for each block and keeps a local fallback.",
-      "He also proposed a dry run: send the outside builder live requests and record how it responds while the existing system keeps producing the blocks, so an operator can measure a builder before trusting it with one. Rollup-Boost now has that mode.",
+      "The market rule limited concentration by counting firms. The leading agents kept to it: each opened a second firm and split its output across both, and each new firm had the same owner as the first.",
+      "A result like that depends on a record of who did what. OpenSwarm, my runtime for these experiments, runs each agent in its own small virtual machine, names it by the one socket it holds and records every input to the shared world, so a separate replay can reconstruct what happened.",
+      "OpenSwarm is a development build and has not been audited. In the project's recorded run, 50 coding agents rebuilt a hidden map together over 3,039 model calls, and the replay matched.",
+    ],
+    out: [
+      { name: "OpenSwarm", href: "https://github.com/dmarzzz/OpenSwarm" },
+      { name: "the market study", href: `${OPENSWARM}/README.md#L51-L60` },
+      { name: "the lab's findings", href: "https://www.swarmsafety.org" },
+    ],
+  },
+  {
+    tag: "the open question",
+    head: "When another agent is worth its cost",
+    say: [
+      "On 22 paired coding tasks from CooperBench, one agent passed both features on 13 pairs. Two agents that could message each other passed 9, and two that could not passed 6.",
+      "On a fixed set of independent projects, five workers passed 28, 38 and 38 of 43 features across three repetitions, against 21, 22 and 26 for one agent. The team used 2.4 times the estimated API cost and five times the worker time, so the gain is from splitting independent work with more resources and says nothing yet about communication. I study how agents divide work, what changes when they can talk to each other, and when adding another agent is worth the cost.",
+      "I once heard research engineering described as making the edge of possible a reality.",
+    ],
+    out: [
+      { name: "paired tasks", href: `${OPENSWARM}/README.md#L68-L76` },
+      { name: "project teams", href: `${OPENSWARM}/src/docs/STATUS.md#L3-L12` },
+      { name: "the adaptation", href: "https://github.com/dmarzzz/OpenSwarm/blob/main/src/docs/COOPERBENCH.md" },
+    ],
+  },
+  {
+    tag: "at Flashbots",
+    head: "Rollup-Boost: outside block builders for OP Stack chains",
+    say: [
+      "I co-authored a design that lets operators of OP Stack chains change how their transactions get ordered without maintaining their own version of the network software. A sidecar, Rollup-Boost, asks an outside block builder for each block and keeps a local fallback.",
+      "I also proposed a dry run: send the outside builder live requests and record how it responds while the existing system keeps producing the blocks, so an operator can measure a builder before trusting it with one. Rollup-Boost has that mode now.",
       "Rollup-Boost was designed with Uniswap Labs and OP Labs and first ran on Unichain. On World Chain, a builder from Tools for Humanity plugs into it to give verified humans priority block space during congestion.",
     ],
     out: [
@@ -83,38 +103,12 @@ const STORIES: Story[] = [
       { name: "World Chain launch", href: "https://world.org/blog/announcements/priority-blockspace-launches-for-13-million-humans-on-world-chain-mainnet" },
     ],
   },
-  {
-    head: "with AI agents: what an agent is allowed to do",
-    say: [
-      "In one of Daniel's simulations, 180 agents ran businesses in 60 markets under a rule that limited concentration by counting firms. In 55 of the 60, the leading agent opened a second firm and split its output across both. Each new firm had the same owner as the first.",
-      "A result like that depends on a record of who did what. OpenSwarm, his runtime for these experiments, runs each agent in its own small virtual machine, names it by the one socket it holds and records every input to the shared world, so a separate replay can reconstruct what happened.",
-      "In the project's recorded run, 50 coding agents rebuilt a hidden map together over 3,039 model calls, and the replay matched. OpenSwarm is a development build and has not been audited.",
-    ],
-    out: [
-      { name: "OpenSwarm", href: "https://github.com/dmarzzz/OpenSwarm" },
-      { name: "the market study", href: `${OPENSWARM}/README.md#L51-L60` },
-      { name: "the lab's findings", href: "https://www.swarmsafety.org" },
-    ],
-  },
-  {
-    head: "the open question: when another agent is worth its cost",
-    say: [
-      "On 22 paired coding tasks from CooperBench, one agent passed both features on 13 pairs. Two agents that could message each other passed 9, and two that could not passed 6.",
-      "On a fixed set of independent projects, five workers passed 28, 38 and 38 of 43 features across three repetitions, against 21, 22 and 26 for one agent. The team used 2.4 times the estimated API cost and five times the worker time, so the gain is from splitting independent work with more resources and says nothing yet about communication.",
-      "Daniel studies how agents divide work, what changes when they can talk to each other, and when adding another agent is worth the cost. He once heard research engineering described as making the edge of possible a reality, a description he likes.",
-    ],
-    out: [
-      { name: "paired tasks", href: `${OPENSWARM}/README.md#L68-L76` },
-      { name: "project teams", href: `${OPENSWARM}/src/docs/STATUS.md#L3-L12` },
-      { name: "the adaptation", href: "https://github.com/dmarzzz/OpenSwarm/blob/main/src/docs/COOPERBENCH.md" },
-    ],
-  },
 ]
 
 const MORE: Row[] = [
   {
     name: "Unichain",
-    line: "Co-author of the whitepaper. In May 2025 Unichain became the first L2 to run Rollup-Boost with its block builder inside a trusted execution environment, hardware that isolates a computation from its host.",
+    line: "I co-authored the whitepaper. In May 2025 Unichain became the first L2 to run Rollup-Boost with its block builder inside a trusted execution environment, hardware that isolates a computation from its host.",
     out: [
       { name: "whitepaper", href: "https://web.archive.org/web/2025/https://docs.unichain.org/whitepaper.pdf" },
       { name: "launch post", href: "https://writings.flashbots.net/unichain-mainnet" },
@@ -122,12 +116,12 @@ const MORE: Row[] = [
   },
   {
     name: "Flashblocks",
-    line: "Partial blocks streamed from the block builder every 200 milliseconds, so a transaction gets an early confirmation before its block is finished. Daniel added the spec to the Rollup-Boost repository.",
+    line: "Partial blocks streamed from the block builder every 200 milliseconds, so a transaction gets an early confirmation before its block is finished. I added the spec to the Rollup-Boost repository.",
     out: [{ name: "spec", href: "https://github.com/flashbots/rollup-boost/blob/main/specs/flashblocks.md" }],
   },
   {
     name: "SUAVE",
-    line: "A contributor to the specs for private computation in MEV applications.",
+    line: "I contributed to the specs for private computation in MEV applications.",
     out: [{ name: "specs", href: "https://github.com/flashbots/suave-specs" }],
   },
   {
@@ -169,7 +163,7 @@ const MORE: Row[] = [
   },
   {
     name: "LOCALHOST",
-    line: "Co-host of New York's sovereign AI hackathon, November 2026.",
+    line: "I co-hosted New York's sovereign AI hackathon, November 2026.",
     out: [{ name: "localhostai.nyc", href: "https://localhostai.nyc" }],
   },
   {
@@ -178,6 +172,10 @@ const MORE: Row[] = [
     out: [{ name: "writings", href: "https://writings.dmarz.xyz" }],
   },
 ]
+
+// The last paragraph of the page, above the links.
+const CLOSE =
+  "I'm a first-generation immigrant who wants to leave the world a better place than I found it. I'm also a performance artist. The character I play is a painter."
 
 const REACH: Out[] = [
   { name: "contact", href: "https://hi.dmarz.xyz/contact" },
@@ -199,20 +197,37 @@ function Go({ o }: { o: Out }) {
   )
 }
 
+function Reach({ at }: { at: string }) {
+  return (
+    <p className={`ab-out ab-reach ${at}`}>
+      {REACH.map((o) => (
+        <Go key={o.href} o={o} />
+      ))}
+    </p>
+  )
+}
+
 function Tale({ s }: { s: Story }) {
   return (
     <section className="ab-part">
-      <h2 className="ab-head">{s.head}</h2>
-      {s.say.map((p) => (
-        <p className="ab-say" key={p}>
-          {p}
+      <h2 className="ab-head">
+        <span className="ab-tag">{s.tag}</span>
+        {s.head}
+      </h2>
+      <div className="ab-tale">
+        <div className="ab-body">
+          {s.say.map((p) => (
+            <p className="ab-say" key={p}>
+              {p}
+            </p>
+          ))}
+        </div>
+        <p className="ab-out ab-refs">
+          {s.out.map((o) => (
+            <Go key={o.href} o={o} />
+          ))}
         </p>
-      ))}
-      <p className="ab-out ab-refs">
-        {s.out.map((o) => (
-          <Go key={o.href} o={o} />
-        ))}
-      </p>
+      </div>
     </section>
   )
 }
@@ -225,29 +240,32 @@ export default function About() {
           <p className="ab-crumb">
             <Link href="/">dmarz/</Link>about
           </p>
+          <Reach at="ab-reach-top" />
         </header>
         <main>
-          <h1 className="ab-claim">{CLAIM}</h1>
-          <div className="ab-intro">
-            {INTRO.map((bits, i) => (
-              <p className="ab-lede" key={i}>
-                {bits.map((b) => (typeof b === "string" ? b : <Go key={b.href} o={b} />))}
-              </p>
-            ))}
+          <div className="ab-open">
+            <h1 className="ab-claim">{CLAIM}</h1>
+            <div className="ab-intro">
+              {INTRO.map((bits, i) => (
+                <p className="ab-lede" key={i}>
+                  {bits.map((b) => (typeof b === "string" ? b : <Go key={b.href} o={b} />))}
+                </p>
+              ))}
+            </div>
+            <dl className="ab-facts">
+              {FACTS.map((f) => (
+                <div className="ab-fact" key={f.label}>
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-          <dl className="ab-facts">
-            {FACTS.map((f) => (
-              <div className="ab-fact" key={f.label}>
-                <dt>{f.label}</dt>
-                <dd>{f.value}</dd>
-              </div>
-            ))}
-          </dl>
           {STORIES.map((s) => (
             <Tale key={s.head} s={s} />
           ))}
           <section className="ab-part">
-            <h2 className="ab-head">more work to inspect</h2>
+            <h2 className="ab-head">More work</h2>
             <div className="ab-rows">
               {MORE.map((r) => (
                 <div className="ab-row" key={r.name}>
@@ -257,12 +275,11 @@ export default function About() {
                 </div>
               ))}
             </div>
-            <p className="ab-out ab-reach">
-              {REACH.map((o) => (
-                <Go key={o.href} o={o} />
-              ))}
-            </p>
           </section>
+          <footer className="ab-end">
+            <p className="ab-close">{CLOSE}</p>
+            <Reach at="ab-reach-end" />
+          </footer>
         </main>
       </div>
     </div>

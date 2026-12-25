@@ -1,6 +1,6 @@
 /* The about page (page.tsx). Scoped to .aboutpg, classes prefixed ab-. Same ground, face and rules as the talks
-   list: the page sits on three equal columns, a row's name in the first and its line across the other two, with
-   the links to the work at the right edge. */
+   list: the page sits on three equal columns. At the top and in each part the text takes the first two and a ruled
+   list takes the third; in the rows a name takes the first, its line the other two, the links the right edge. */
 html:has(.aboutpg) { background: #03050a; }
 .aboutpg {
   --bg: #03050a;
@@ -27,36 +27,38 @@ html:has(.aboutpg) { background: #03050a; }
 /* globals.css makes every main a centred flex column a screen tall */
 .aboutpg main { display: block; min-height: 0; }
 
-/* top: the path home */
-.aboutpg .ab-crumb { margin: 0; color: var(--ink); font-weight: 500; }
+/* top: the path home on the left, how to reach me on the right */
+.aboutpg .ab-top { display: flex; justify-content: space-between; align-items: baseline; column-gap: 3ch; }
+.aboutpg .ab-crumb { margin: 0; color: var(--ink); font-weight: 500; white-space: nowrap; }
 .aboutpg .ab-crumb a { display: inline-block; padding: 12px 0; color: var(--dim); font-weight: 400; }
 @media (hover: hover) { .aboutpg .ab-crumb a:hover { color: var(--ink); } }
 .aboutpg .ab-crumb a:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
 
-/* the claim, one line under it, then four labelled facts on one rule */
-.aboutpg .ab-claim { margin: 56px 0 0; max-width: 34ch; font-size: clamp(22px, 2.9vw, 36px); line-height: 1.22; font-weight: 500; letter-spacing: -.01em; text-wrap: balance; }
-.aboutpg .ab-intro { margin-top: 30px; }
-.aboutpg .ab-lede { margin: 16px 0 0; max-width: 62ch; color: var(--mid); font-size: clamp(16px, 1.5vw, 19px); line-height: 1.5; text-wrap: pretty; }
-/* the first three paragraphs are his three goals, the ones to read; the rest is how he works */
+/* the opening: the claim and three short paragraphs in two thirds, the facts as a ruled list in the last third */
+.aboutpg .ab-open { display: grid; grid-template-columns: minmax(0, 1fr) calc(100% / 3); grid-template-rows: auto 1fr; column-gap: var(--gut); align-items: start; margin-top: 36px; }
+.aboutpg .ab-claim { margin: 0; max-width: 22ch; font-size: clamp(22px, 2.65vw, 32px); line-height: 1.24; font-weight: 500; letter-spacing: -.01em; text-wrap: balance; }
+.aboutpg .ab-intro { margin-top: 26px; }
+.aboutpg .ab-lede { margin: 14px 0 0; max-width: 66ch; font-size: 17px; line-height: 1.55; text-wrap: pretty; }
 .aboutpg .ab-lede:first-child { margin-top: 0; }
-.aboutpg .ab-lede:nth-child(-n+3) { color: var(--ink); }
-.aboutpg .ab-lede:nth-child(4) { margin-top: 30px; }
 .aboutpg .ab-lede b { margin: -1px -.3ch; padding: 1px .3ch; font-weight: 400; text-decoration: underline; text-decoration-color: var(--dim); text-underline-offset: 4px; }
 @media (hover: hover) {
   .aboutpg .ab-lede a:hover b { background: var(--ink); color: var(--bg); text-decoration-color: transparent; }
 }
 .aboutpg .ab-lede a:active b, .aboutpg .ab-lede a:focus-visible b { background: var(--ink); color: var(--bg); text-decoration-color: transparent; }
 .aboutpg .ab-lede a:focus-visible { outline: none; }
-.aboutpg .ab-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gut); margin: 64px 0 0; border-top: 2px solid var(--ink); }
-.aboutpg .ab-fact { padding: 12px 0 0; }
+.aboutpg .ab-facts { grid-column: 2; grid-row: 1 / span 2; margin: 8px 0 0; border-top: 2px solid var(--ink); }
+.aboutpg .ab-fact { padding: 8px 0 10px; border-top: 1px solid var(--rule); }
+.aboutpg .ab-fact:first-child { border-top: 0; }
 .aboutpg .ab-fact dt { color: var(--dim); font-size: 13px; line-height: 19px; }
-.aboutpg .ab-fact dd { margin: 4px 0 0; text-wrap: pretty; }
+.aboutpg .ab-fact dd { margin: 2px 0 0; text-wrap: pretty; }
 
-/* a part: its heading on a heavy rule, then a statement or rows */
-.aboutpg .ab-part { padding-top: 88px; }
-.aboutpg .ab-head { margin: 0; padding: 0 0 10px; border-bottom: 2px solid var(--ink); color: var(--dim); font-size: inherit; font-weight: 400; }
-.aboutpg .ab-say { margin: 22px 0 0; max-width: 62ch; font-size: clamp(16px, 1.45vw, 18px); line-height: 1.6; text-wrap: pretty; }
-.aboutpg .ab-say + .ab-say { margin-top: 16px; }
+/* a part: a label over a heading that names the result, on a heavy rule; then the account, and where to check it */
+.aboutpg .ab-part { padding-top: 72px; }
+.aboutpg .ab-head { margin: 0; padding: 0 0 12px; border-bottom: 2px solid var(--ink); font-size: clamp(18px, 1.8vw, 21px); line-height: 1.3; font-weight: 500; text-wrap: balance; }
+.aboutpg .ab-tag { display: block; margin-bottom: 4px; color: var(--dim); font-size: 13px; line-height: 19px; font-weight: 400; }
+.aboutpg .ab-tale { display: grid; grid-template-columns: minmax(0, 1fr) calc(100% / 3); column-gap: var(--gut); align-items: start; }
+.aboutpg .ab-say { margin: 22px 0 0; max-width: 66ch; font-size: 17px; line-height: 1.55; text-wrap: pretty; }
+.aboutpg .ab-say + .ab-say { margin-top: 14px; }
 
 .aboutpg .ab-row { display: grid; grid-template-columns: calc(100% / 3 - var(--gut)) minmax(0, 1fr) auto; column-gap: var(--gut); align-items: start; padding: 16px 0 17px; border-top: 1px solid var(--rule); }
 .aboutpg .ab-row:first-child { border-top: 0; }
@@ -72,26 +74,49 @@ html:has(.aboutpg) { background: #03050a; }
 .aboutpg .ab-out a:active b, .aboutpg .ab-out a:focus-visible b { background: var(--ink); color: var(--bg); text-decoration-color: transparent; }
 .aboutpg .ab-out a:focus-visible { outline: none; }
 
-/* under a told piece of work: where to inspect it */
-.aboutpg .ab-refs { justify-content: flex-start; gap: 0 3ch; max-width: none; margin-top: 18px; }
-.aboutpg .ab-refs a { min-height: 44px; }
+/* beside a told piece of work: where to inspect it, one link to a ruled line */
+.aboutpg .ab-refs { display: block; max-width: none; margin-top: 22px; }
+.aboutpg .ab-refs a { display: flex; min-height: 40px; border-top: 1px solid var(--rule); }
+.aboutpg .ab-refs a:first-child { border-top: 0; min-height: 30px; align-items: flex-start; padding-bottom: 8px; }
 
-/* the last links: how to reach him, at reading size */
-.aboutpg .ab-reach { justify-content: flex-start; gap: 0 4ch; max-width: none; margin-top: 44px; padding-top: 18px; border-top: 2px solid var(--ink); font-size: 15px; }
+/* how to reach me: small beside the path, at reading size under the last paragraph */
+.aboutpg .ab-reach { justify-content: flex-start; gap: 0 3ch; max-width: none; }
 .aboutpg .ab-reach a { min-height: 44px; }
 .aboutpg .ab-reach b { color: var(--ink); }
+.aboutpg .ab-reach-top { flex-wrap: nowrap; justify-content: flex-end; }
+.aboutpg .ab-reach-end { gap: 0 4ch; margin-top: 18px; font-size: 15px; }
 
-/* too narrow for three columns: the name sits over its line, the links under it */
+/* the end: one paragraph that is not about work, then the links again */
+.aboutpg .ab-end { margin-top: 72px; padding-top: 22px; border-top: 2px solid var(--ink); }
+.aboutpg .ab-close { margin: 0; max-width: 66ch; font-size: 17px; line-height: 1.55; text-wrap: pretty; }
+
+/* too narrow for three columns: one column. The facts go under the opening with the label at the left, a part's
+   links under its account, a row's name over its line. */
 @media (max-width: 900px) {
-  .aboutpg .ab-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 14px; }
+  .aboutpg .ab-open, .aboutpg .ab-tale { display: block; }
+  .aboutpg .ab-facts { margin-top: 36px; }
+  .aboutpg .ab-fact { display: grid; grid-template-columns: 17ch minmax(0, 1fr); align-items: baseline; }
+  .aboutpg .ab-fact dt { font-size: 13px; }
+  .aboutpg .ab-fact dd { margin: 0; }
+  .aboutpg .ab-refs { display: flex; justify-content: flex-start; gap: 0 3ch; margin-top: 14px; }
+  .aboutpg .ab-refs a, .aboutpg .ab-refs a:first-child { min-height: 44px; padding: 0; border: 0; align-items: center; }
   .aboutpg .ab-row { display: block; padding: 18px 0 14px; }
   .aboutpg .ab-line { margin-top: 6px; }
   .aboutpg .ab-out { justify-content: flex-start; max-width: none; margin-top: 4px; }
+  .aboutpg .ab-reach-end { margin-top: 14px; }
   .aboutpg .ab-out a { min-height: 44px; }
 }
 @media (max-width: 640px) {
   .aboutpg { padding-top: max(26px, env(safe-area-inset-top)); }
-  .aboutpg .ab-claim { margin-top: 36px; }
-  .aboutpg .ab-facts { grid-template-columns: minmax(0, 1fr); margin-top: 44px; }
-  .aboutpg .ab-part { padding-top: 64px; }
+  .aboutpg .ab-open { margin-top: 28px; }
+  .aboutpg .ab-claim { font-size: 23px; }
+  .aboutpg .ab-lede, .aboutpg .ab-say, .aboutpg .ab-close { font-size: 16px; }
+  .aboutpg .ab-part { padding-top: 60px; }
+  .aboutpg .ab-end { margin-top: 60px; padding-top: 20px; }
+  .aboutpg .ab-reach-top { gap: 0 2ch; }
+}
+/* the narrowest phones: a fact's label goes back over its value */
+@media (max-width: 360px) {
+  .aboutpg .ab-fact { display: block; }
+  .aboutpg .ab-fact dd { margin-top: 2px; }
 }
