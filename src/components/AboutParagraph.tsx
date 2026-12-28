@@ -25,7 +25,10 @@ const AboutParagraph = () => {
   const [voice, setVoice] = useState<Voice>("plain");
 
   useEffect(() => {
-    if (window.location.hash === "#poetic") setVoice("poetic");
+    const read = () => setVoice(window.location.hash === "#poetic" ? "poetic" : "plain");
+    read();
+    window.addEventListener("hashchange", read);
+    return () => window.removeEventListener("hashchange", read);
   }, []);
 
   const flip = () => {
