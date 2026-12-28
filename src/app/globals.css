@@ -246,6 +246,43 @@ main {
   padding: 1.5em; /* Optional: add some padding */
 }
 
+/* The switch between the two voices of the about page, drawn in the same characters as the cubes. */
+.about-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2ch;
+  min-height: 44px;
+  margin: 0 auto;
+  padding: 0 1ch;
+  border: 0;
+  background: none;
+  color: #6f6f76;
+  font: inherit;
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.about-switch-word { transition: color 0.2s ease-out; }
+.about-switch-track { color: #F73A8F; white-space: pre; }
+.about-switch.is-plain .about-switch-plain { color: #fff; }
+.about-switch.is-poetic .about-switch-poetic { color: #F73A8F; }
+@media (hover: hover) {
+  .about-switch.is-plain:hover .about-switch-poetic { color: #b9b9c0; }
+  .about-switch.is-poetic:hover .about-switch-plain { color: #b9b9c0; }
+}
+.about-switch:focus-visible { outline: 1px solid #F73A8F; outline-offset: 2px; }
+
+/* A voice prints in from the top, a line at a time. */
+.about-voice { animation: about-print 0.6s steps(14, end) both; }
+@keyframes about-print {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-voice { animation: none; }
+}
+
 .about-list {
   list-style-type: none;
   padding: 0;

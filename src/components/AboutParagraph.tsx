@@ -1,6 +1,9 @@
-import React from 'react';
+"use client"
 
-// The about page's centre: two paragraphs about him in his own terms, then the poem, then where to find him.
+import React, { useEffect, useState } from 'react';
+
+// The about page's centre: a switch between two voices, plain (two paragraphs about him in his own terms) and poetic
+// (the poem), then where to find him. Plain is what a visitor gets first; /about#poetic opens on the poem.
 // The list of chains is his own; each links to the piece of that chain's design that carries his name or work.
 
 const away = { target: "_blank", rel: "noopener noreferrer" };
@@ -16,8 +19,37 @@ const CHAINS: { name: string; href?: string }[] = [
   { name: "pod", href: "https://hackmd.io/@dmarz/H12ZbejR3" },
 ];
 
-const AboutParagraph = () => (
+type Voice = "plain" | "poetic";
+
+const AboutParagraph = () => {
+  const [voice, setVoice] = useState<Voice>("plain");
+
+  useEffect(() => {
+    if (window.location.hash === "#poetic") setVoice("poetic");
+  }, []);
+
+  const flip = () => {
+    const next: Voice = voice === "plain" ? "poetic" : "plain";
+    setVoice(next);
+    window.history.replaceState(null, "", next === "poetic" ? "#poetic" : window.location.pathname + window.location.search);
+  };
+
+  return (
   <div className="about-paragraph-container">
+    <button
+      type="button"
+      role="switch"
+      aria-checked={voice === "poetic"}
+      aria-label="plain or poetic"
+      className={`about-switch is-${voice}`}
+      onClick={flip}
+    >
+      <span className="about-switch-word about-switch-plain">plain</span>
+      <span className="about-switch-track" aria-hidden="true">{voice === "plain" ? "[#--]" : "[--#]"}</span>
+      <span className="about-switch-word about-switch-poetic">poetic</span>
+    </button>
+    {voice === "plain" ? (
+    <div key="plain" className="about-voice">
     <p className="about-paragraph">
       Daniel Marzec is a technical research and product leader specializing in adversarial distributed systems,
       autonomous agent coordination and verifiable computation. He has helped design seven chains:{" "}
@@ -43,6 +75,9 @@ const AboutParagraph = () => (
       first-generation immigrant who wants to leave the world a better place than he found it. He is also a
       performance artist. The character he plays is a painter.
     </p>
+    </div>
+    ) : (
+    <div key="poetic" className="about-voice">
     <p className="about-paragraph" style={{ color: "#F73A8F" }}>
         In fields where wire blossoms grow, behold the dawn of gears,
         Where machines hum, whispering in poets` ears.
@@ -58,6 +93,8 @@ Threading steel and spirit, so this machine-man’s soul can bind,
 As we navigate the digital surge, our collective dreams take flight,
 uniting flesh and circuit in the dawn’s emerging light.
     </p>
+    </div>
+    )}
     <ul className="about-list">
       <li><a href="https://projects.dmarz.xyz"> &#x2B50; projects :) </a></li>
       <li><a href="https://x.com/DistributedMarz" {...away}> &#x2B50; x :) </a></li>
@@ -66,6 +103,7 @@ uniting flesh and circuit in the dawn’s emerging light.
       <li><a href="https://www.instagram.com/dan_marzec/" {...away}> &#x2B50; instagram :) </a></li>
     </ul>
   </div>
-);
+  );
+};
 
 export default AboutParagraph;
