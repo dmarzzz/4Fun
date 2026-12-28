@@ -1,7 +1,7 @@
 "use client"
 
 // The about page. One wall switch turns the lights on and off.
-//   lights on  (plain):   paper and ink. Two paragraphs about him, the links as plain names, the cubes standing still
+//   lights on  (plain):   paper and ink. One paragraph about his work, in his own voice, the links as plain names, the cubes standing still
 //                         like a sign that is switched off.
 //   lights off (poetic):  the room goes black, the cubes run in pink as they always have, and the poem is what is left to read.
 // Plain is what a visitor gets first; /about#poetic opens with the lights off. The copy is data at the top of this file.
@@ -160,8 +160,8 @@ export default function About() {
         {on ? (
           <div className="ab-text" key="plain">
             <p>
-              Daniel Marzec is a technical research and product leader specializing in adversarial distributed systems,
-              autonomous agent coordination and verifiable computation. He has helped design seven chains:{" "}
+              I&apos;m Daniel Marzec, a technical research and product leader specializing in adversarial distributed
+              systems, autonomous agent coordination and verifiable computation. I have helped design seven chains:{" "}
               {CHAINS.map((c, i) => (
                 <React.Fragment key={c.name}>
                   {i === CHAINS.length - 1 ? " and " : i > 0 ? ", " : ""}
@@ -174,15 +174,21 @@ export default function About() {
                   )}
                 </React.Fragment>
               ))}
-              . The chains were for his first goal, to help enable permissionless markets. His second, and his work now,
-              is to unlock intelligence at scale. The last is to free our minds of these prison walls, or skulls, at
-              least that&apos;s what they call it.
-            </p>
-            <p>
-              He goes deep on a problem, brings together the people who know it best, and works with them until it
-              ships. He cares about the people he builds for and the people he builds with. The people who work with him
-              call him generative and say he gets things done. He is a first-generation immigrant who wants to leave the
-              world better than he found it. He is also a performance artist. The character he plays is a painter.
+              . Before that, I worked on solving blockchain transaction anxiety at Blocknative (acq.{" "}
+              <a
+                href="https://www.theblock.co/post/401912/deloitte-absorbs-blocknative-team-as-crypto-infra-firm-winds-down-apis-and-gas-network"
+                {...away}
+              >
+                Deloitte
+              </a>
+              ) and piloted some of the earliest blockchain projects in the{" "}
+              <a
+                href="https://www.coindesk.com/markets/2020/05/04/ibm-merck-declare-fda-backed-drug-tracing-blockchain-a-success"
+                {...away}
+              >
+                US Federal Government
+              </a>
+              .
             </p>
           </div>
         ) : (
