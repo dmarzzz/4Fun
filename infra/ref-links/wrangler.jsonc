@@ -15,6 +15,7 @@
     { "pattern": "go.dmarz.xyz", "custom_domain": true },
     { "pattern": "writings.dmarz.xyz/*", "zone_name": "dmarz.xyz" },
     { "pattern": "visual.dmarz.xyz/*", "zone_name": "dmarz.xyz" },
+    { "pattern": "projects.dmarz.xyz/*", "zone_name": "dmarz.xyz" },
     { "pattern": "talks.dmarz.xyz/*", "zone_name": "dmarz.xyz" },
     { "pattern": "orbits.dmarz.xyz/*", "zone_name": "dmarz.xyz" },
     { "pattern": "notes.dmarz.xyz/*", "zone_name": "dmarz.xyz" },
