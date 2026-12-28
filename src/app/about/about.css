@@ -1,0 +1,94 @@
+/* The about page (page.tsx). Scoped to .aboutpg, classes prefixed ab-. One column on the left, as wide as the text,
+   with the wall switch at its top right corner. .is-on is the lit room (paper, ink), .is-off the dark one (black, pink). */
+html:has(.aboutpg.is-on) { background: #f0ede9; }
+html:has(.aboutpg.is-off) { background: #000; }
+
+.aboutpg {
+  --pad: clamp(20px, 5.5vw, 88px);
+  --pink: #f73a8f;
+  display: block;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 40px max(var(--pad), env(safe-area-inset-right)) calc(110px + env(safe-area-inset-bottom)) max(var(--pad), env(safe-area-inset-left));
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 29px;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.09s linear, color 0.09s linear;
+}
+.aboutpg.is-on { --bg: #f0ede9; --ink: #1d2a26; --dim: #5f6863; --line: rgb(29 42 38 / 0.42); --cube: #1d2a26; }
+.aboutpg.is-off { --bg: #000; --ink: #efe6ea; --dim: #8d8790; --line: rgb(247 58 143 / 0.6); --cube: var(--pink); }
+.aboutpg a { color: inherit; }
+.aboutpg p, .aboutpg ul, .aboutpg pre { margin: 0; padding: 0; }
+.aboutpg .ab-wrap { position: relative; max-width: 68ch; }
+
+/* top: the path on the left, the switch on the wall at the right */
+.aboutpg .ab-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.aboutpg .ab-crumb { font-size: 15px; line-height: 22px; font-weight: 500; }
+.aboutpg .ab-crumb a { display: inline-block; padding: 12px 0; color: var(--dim); font-weight: 400; text-decoration: none; }
+@media (hover: hover) { .aboutpg .ab-crumb a:hover { color: var(--ink); } }
+.aboutpg .ab-wall { position: absolute; top: 6px; right: 0; display: flex; align-items: center; gap: 14px; }
+.aboutpg .ab-labels { display: flex; flex-direction: column; justify-content: space-between; height: 58px; color: var(--dim); font-size: 12px; line-height: 16px; letter-spacing: 0.06em; text-align: right; }
+.aboutpg .ab-labels span { opacity: 0.75; }
+.aboutpg .ab-labels .is-now { color: var(--ink); opacity: 1; }
+.aboutpg.is-off .ab-labels .is-now { color: var(--pink); }
+
+/* the switch: a plate, two screws, a slot and a lever. Up is on. */
+.aboutpg .ab-switch { position: relative; display: block; flex: none; width: 60px; height: 100px; padding: 0; border: 0; border-radius: 7px; cursor: pointer; background: linear-gradient(175deg, #fbf9f5, #e3ded5); box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgb(0 0 0 / 0.1), 0 1px 2px rgb(0 0 0 / 0.28), 0 10px 22px rgb(0 0 0 / 0.14); }
+.aboutpg .ab-switch i { position: absolute; left: 50%; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f3f0ea, #b5afa4); box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.3); }
+.aboutpg .ab-switch i::after { content: ""; position: absolute; left: 1px; right: 1px; top: 4px; height: 1px; background: rgb(0 0 0 / 0.5); transform: rotate(35deg); }
+.aboutpg .ab-switch i:nth-child(1) { top: 9px; }
+.aboutpg .ab-switch i:nth-child(2) { bottom: 9px; }
+.aboutpg .ab-switch i:nth-child(2)::after { transform: rotate(-20deg); }
+.aboutpg .ab-slot { position: absolute; left: 50%; top: 50%; width: 22px; height: 42px; margin: -21px 0 0 -11px; border-radius: 3px; background: #b3ada2; box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.5), inset 0 -1px 0 rgb(255 255 255 / 0.5); }
+.aboutpg .ab-lever { position: absolute; left: 3px; width: 16px; height: 24px; border-radius: 2px; transition: top 0.08s cubic-bezier(0.3, 0.9, 0.3, 1); }
+.aboutpg.is-on .ab-lever { top: 2px; background: linear-gradient(#fff, #ece8e0 55%, #cbc5ba); box-shadow: 0 3px 3px rgb(0 0 0 / 0.38), inset 0 1px 0 #fff; }
+.aboutpg.is-off .ab-lever { top: 16px; }
+.aboutpg .ab-switch:active .ab-lever { filter: brightness(0.94); }
+.aboutpg .ab-switch:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+/* in the dark the plate is only just there, and the lever has the small glow that lets you find it */
+.aboutpg.is-off .ab-switch { background: linear-gradient(175deg, #2a2a2f, #18181c); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.09), 0 0 0 1px rgb(255 255 255 / 0.05); }
+.aboutpg.is-off .ab-switch i { background: radial-gradient(circle at 35% 30%, #4b4b52, #222226); }
+.aboutpg.is-off .ab-slot { background: #09090b; box-shadow: inset 0 2px 4px #000; }
+.aboutpg.is-off .ab-lever { background: linear-gradient(#3b3b41, #57575e); box-shadow: 0 0 10px 1px rgb(247 58 143 / 0.55), inset 0 0 0 1px rgb(247 58 143 / 0.65); }
+.aboutpg.is-off .ab-switch:focus-visible { outline-color: var(--pink); }
+
+/* the cubes: a sign. Ink and still when the room is lit, pink and running when it is dark. */
+.aboutpg .ab-cubes { display: flex; gap: 3ch; margin: 14px 0 34px; color: var(--cube); font-size: 10px; line-height: 11px; white-space: pre; user-select: none; }
+.aboutpg .ab-cube { display: flex; flex-direction: column; align-items: center; }
+.aboutpg .ab-cube pre { font: inherit; }
+.aboutpg.is-off .ab-cubes { text-shadow: 0 0 10px rgb(247 58 143 / 0.6); animation: ab-strike 0.5s steps(1, end) both; }
+@keyframes ab-strike { 0% { opacity: 0; } 12% { opacity: 1; } 24% { opacity: 0.25; } 38% { opacity: 1; } 52% { opacity: 0.55; } 64%, 100% { opacity: 1; } }
+
+/* the words */
+.aboutpg .ab-text p + p { margin-top: 1.3em; }
+.aboutpg .ab-text a { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--line); text-underline-offset: 4px; }
+@media (hover: hover) { .aboutpg .ab-text a:hover, .aboutpg .ab-links a:hover { text-decoration-color: currentColor; } }
+.aboutpg .ab-poem span { display: block; padding-left: 2ch; text-indent: -2ch; }
+.aboutpg .ab-links { display: flex; flex-wrap: wrap; gap: 0 3ch; margin-top: 30px; list-style: none; font-size: 15px; }
+.aboutpg .ab-links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--line); text-underline-offset: 4px; }
+.aboutpg.is-off .ab-links { flex-direction: column; color: var(--pink); }
+.aboutpg.is-off .ab-links a { text-decoration: none; }
+
+@media (max-width: 640px) {
+  .aboutpg { padding-top: max(26px, env(safe-area-inset-top)); font-size: 16px; line-height: 27px; }
+  .aboutpg .ab-wall { top: 2px; }
+  .aboutpg .ab-labels { display: none; }
+  .aboutpg .ab-switch { width: 48px; height: 80px; }
+  .aboutpg .ab-switch i { width: 7px; height: 7px; margin-left: -3.5px; }
+  .aboutpg .ab-switch i::after { top: 3px; }
+  .aboutpg .ab-switch i:nth-child(1) { top: 7px; }
+  .aboutpg .ab-switch i:nth-child(2) { bottom: 7px; }
+  .aboutpg .ab-slot { width: 18px; height: 34px; margin: -17px 0 0 -9px; }
+  .aboutpg .ab-lever { left: 2.5px; width: 13px; height: 19px; }
+  .aboutpg.is-off .ab-lever { top: 13px; }
+  .aboutpg .ab-cubes { gap: 2ch; margin: 10px 0 26px; font-size: 7.5px; line-height: 8.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aboutpg, .aboutpg .ab-lever { transition: none; }
+  .aboutpg.is-off .ab-cubes { animation: none; }
+}
