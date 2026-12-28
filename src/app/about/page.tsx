@@ -174,15 +174,15 @@ export default function About() {
                   )}
                 </React.Fragment>
               ))}
-              . He goes extremely deep on any topic, brings together experts to push boundaries, and guides teams to
-              deliver outcomes. He brings empathy to product development and to building teams, and the people who work
-              with him say he is generative and that he gets things done.
+              . The chains were for his first goal, to help enable permissionless markets. His second, and his work now,
+              is to unlock intelligence at scale. The last is to free our minds of these prison walls, or skulls, at
+              least that&apos;s what they call it.
             </p>
             <p>
-              His first goal was to help enable permissionless markets. Then he wanted to unlock intelligence at scale.
-              Lastly he hopes to free our minds of these prison walls, or skulls, at least that&apos;s what they call it.
-              He is a first-generation immigrant who wants to leave the world a better place than he found it. He is also
-              a performance artist. The character he plays is a painter.
+              He goes deep on a problem, brings together the people who know it best, and works with them until it
+              ships. He cares about the people he builds for and the people he builds with. The people who work with him
+              call him generative and say he gets things done. He is a first-generation immigrant who wants to leave the
+              world better than he found it. He is also a performance artist. The character he plays is a painter.
             </p>
           </div>
         ) : (
