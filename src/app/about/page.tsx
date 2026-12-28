@@ -1,14 +1,14 @@
 "use client"
 
-// The about page, in the glass look of the Helm screens (about.css, dusk.ts). One wall switch turns the lights on and off.
-//   lights on  (plain):   the dusk landscape, two paragraphs about him, the links with their handles, the cube standing still.
-//   lights off (poetic):  the land goes to night, the cube runs in pink as it always has, and the poem is what is left to read.
+// The about page. One wall switch turns the lights on and off.
+//   lights on  (plain):   paper and ink. Two paragraphs about him, the links as plain names, the cubes standing still
+//                         like a sign that is switched off.
+//   lights off (poetic):  the room goes black, the cubes run in pink as they always have, and the poem is what is left to read.
 // Plain is what a visitor gets first; /about#poetic opens with the lights off. The copy is data at the top of this file.
 
 import React, { useEffect, useRef, useState } from "react"
 import Link from "next/link"
-import { doto, spaceMono } from "../../lib/fonts"
-import { startDusk } from "./dusk"
+import { plexMono } from "../../lib/fonts"
 import "./about.css"
 
 const away = { target: "_blank", rel: "noopener noreferrer" }
@@ -24,13 +24,12 @@ const CHAINS: { name: string; href?: string }[] = [
   { name: "pod", href: "https://hackmd.io/@dmarz/H12ZbejR3" },
 ]
 
-// "at" is what the plain page shows beside the name; "mood" is what the poetic page shows there.
-const LINKS: { name: string; at: string; href: string; mood: string; out?: boolean }[] = [
-  { name: "projects", at: "projects.dmarz.xyz", href: "https://projects.dmarz.xyz", mood: ":)" },
-  { name: "x", at: "@DistributedMarz", href: "https://x.com/DistributedMarz", mood: ":)", out: true },
-  { name: "github", at: "dmarzzz", href: "https://github.com/dmarzzz", mood: ":)", out: true },
-  { name: "linkedin", at: "danielmarzec", href: "https://www.linkedin.com/in/danielmarzec/", mood: ":(", out: true },
-  { name: "instagram", at: "dan_marzec", href: "https://www.instagram.com/dan_marzec/", mood: ":)", out: true },
+const LINKS: { name: string; href: string; mood: string; out?: boolean }[] = [
+  { name: "projects", href: "https://projects.dmarz.xyz", mood: ":)" },
+  { name: "x", href: "https://x.com/DistributedMarz", mood: ":)", out: true },
+  { name: "github", href: "https://github.com/dmarzzz", mood: ":)", out: true },
+  { name: "linkedin", href: "https://www.linkedin.com/in/danielmarzec/", mood: ":(", out: true },
+  { name: "instagram", href: "https://www.instagram.com/dan_marzec/", mood: ":)", out: true },
 ]
 
 const POEM = [
@@ -72,19 +71,6 @@ export default function About() {
   const [on, setOn] = useState(true)
   const [tick, setTick] = useState(0)
   const sound = useRef<AudioContext | null>(null)
-  const sky = useRef<HTMLCanvasElement>(null)
-  const dusk = useRef<{ light: (on: boolean) => void; stop: () => void } | null>(null)
-
-  useEffect(() => {
-    if (!sky.current) return
-    const d = startDusk(sky.current)
-    dusk.current = d
-    return () => d.stop()
-  }, [])
-
-  useEffect(() => {
-    dusk.current?.light(on)
-  }, [on])
 
   useEffect(() => {
     const read = () => setOn(window.location.hash !== "#poetic")
@@ -133,48 +119,13 @@ export default function About() {
     window.history.replaceState(null, "", next ? window.location.pathname + window.location.search : "#poetic")
   }
 
-  const plain = (
-    <>
-      <p>
-        Daniel Marzec is a technical research and product leader specializing in adversarial distributed systems,
-        autonomous agent coordination and verifiable computation. He has helped design seven chains:{" "}
-        {CHAINS.map((c, i) => (
-          <React.Fragment key={c.name}>
-            {i === CHAINS.length - 1 ? " and " : i > 0 ? ", " : ""}
-            {c.href ? (
-              <a href={c.href} tabIndex={on ? undefined : -1} {...away}>
-                {c.name}
-              </a>
-            ) : (
-              c.name
-            )}
-          </React.Fragment>
-        ))}
-        . He goes extremely deep on any topic, brings together experts to push boundaries, and guides teams to deliver
-        outcomes. He brings empathy to product development and to building teams, and the people who work with him say he
-        is generative and that he gets things done.
-      </p>
-      <p>
-        His first goal was to help enable permissionless markets. Then he wanted to unlock intelligence at scale. Lastly
-        he hopes to free our minds of these prison walls, or skulls, at least that&apos;s what they call it. He is a
-        first-generation immigrant who wants to leave the world a better place than he found it. He is also a performance
-        artist. The character he plays is a painter.
-      </p>
-    </>
-  )
-
   return (
-    <main className={`aboutpg ${on ? "is-on" : "is-off"} ${spaceMono.variable} ${doto.variable}`}>
-      <canvas ref={sky} className="ab-dusk" aria-hidden="true" />
-      <div className="ab-frame" aria-hidden="true">
-        <i />
-        <i />
-      </div>
-      <div className="ab-main">
-        <header className="ab-head">
-          <h1>
+    <main className={`aboutpg ${on ? "is-on" : "is-off"} ${plexMono.className}`}>
+      <div className="ab-wrap">
+        <div className="ab-top">
+          <p className="ab-crumb">
             <Link href="/">dmarz/</Link>about
-          </h1>
+          </p>
           <div className="ab-wall">
             <div className="ab-labels" aria-hidden="true">
               <span className={on ? "is-now" : ""}>plain</span>
@@ -195,42 +146,66 @@ export default function About() {
               </span>
             </button>
           </div>
-        </header>
+        </div>
 
-        <div className="ab-body">
-          {/* both sets of words sit in the same place, so the card keeps its size when the switch is thrown */}
-          <section className="ab-glass ab-words">
-            <div className="ab-text" aria-hidden={!on}>
-              {plain}
-            </div>
-            <div className="ab-text ab-poem" aria-hidden={on}>
-              {POEM.map((verse, v) => (
-                <p key={v}>
-                  {verse.map((line) => (
-                    <span key={line}>{line}</span>
-                  ))}
-                </p>
-              ))}
-            </div>
-          </section>
-
-          <aside className="ab-glass ab-side">
-            <div className="ab-cube" aria-hidden="true">
+        <div className="ab-cubes" aria-hidden="true">
+          {[0, 1, 2].map((n) => (
+            <div className="ab-cube" key={n}>
               <pre>{turned(INNER, (INNER[0].length - (tick % INNER[0].length)) % INNER[0].length)}</pre>
               <pre>{turned(CUBE, tick % CUBE[0].length)}</pre>
             </div>
-            <ul className="ab-links">
-              {LINKS.map((l) => (
-                <li key={l.name}>
-                  <a href={l.href} {...(l.out ? away : {})}>
-                    <span>{on ? l.name : `\u2B50 ${l.name}`}</span>
-                    <span>{on ? l.at : l.mood}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </aside>
+          ))}
         </div>
+
+        {on ? (
+          <div className="ab-text" key="plain">
+            <p>
+              Daniel Marzec is a technical research and product leader specializing in adversarial distributed systems,
+              autonomous agent coordination and verifiable computation. He has helped design seven chains:{" "}
+              {CHAINS.map((c, i) => (
+                <React.Fragment key={c.name}>
+                  {i === CHAINS.length - 1 ? " and " : i > 0 ? ", " : ""}
+                  {c.href ? (
+                    <a href={c.href} {...away}>
+                      {c.name}
+                    </a>
+                  ) : (
+                    c.name
+                  )}
+                </React.Fragment>
+              ))}
+              . He goes extremely deep on any topic, brings together experts to push boundaries, and guides teams to
+              deliver outcomes. He brings empathy to product development and to building teams, and the people who work
+              with him say he is generative and that he gets things done.
+            </p>
+            <p>
+              His first goal was to help enable permissionless markets. Then he wanted to unlock intelligence at scale.
+              Lastly he hopes to free our minds of these prison walls, or skulls, at least that&apos;s what they call it.
+              He is a first-generation immigrant who wants to leave the world a better place than he found it. He is also
+              a performance artist. The character he plays is a painter.
+            </p>
+          </div>
+        ) : (
+          <div className="ab-text ab-poem" key="poetic">
+            {POEM.map((verse, v) => (
+              <p key={v}>
+                {verse.map((line) => (
+                  <span key={line}>{line}</span>
+                ))}
+              </p>
+            ))}
+          </div>
+        )}
+
+        <ul className="ab-links">
+          {LINKS.map((l) => (
+            <li key={l.name}>
+              <a href={l.href} {...(l.out ? away : {})}>
+                {on ? l.name : `\u2B50 ${l.name} ${l.mood}`}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </main>
   )
