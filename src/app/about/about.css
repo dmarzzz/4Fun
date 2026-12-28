@@ -78,7 +78,7 @@ html:has(.aboutpg) { background: #07070d; }
 .aboutpg .ab-main { min-width: 0; margin: 0 calc(var(--right) + var(--edge) + 10px) 0 calc(var(--left) + var(--edge) + 10px); padding: calc(27px + var(--top)) 0 calc(30px + var(--bottom)); }
 .aboutpg .ab-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: clamp(48px, 12vw, 66px); margin-bottom: 24px; }
 .aboutpg .ab-head h1 { font: 900 clamp(30px, 9vw, 55px)/1 var(--font-doto), var(--font-space), monospace; letter-spacing: -0.04em; white-space: nowrap; }
-.aboutpg .ab-head h1 a { display: inline-block; padding: 7px 0; color: var(--dim); transition: color 0.15s; }
+.aboutpg .ab-head h1 a { color: var(--dim); transition: color 0.15s; }
 @media (hover: hover) { .aboutpg .ab-head h1 a:hover { color: var(--ink); } }
 
 /* the switch on the wall: a glass plate, two screws, a slot and a lever. Up is on. */
