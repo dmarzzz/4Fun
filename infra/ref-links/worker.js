@@ -5,7 +5,7 @@
 //             visit and takes the ref out of the address bar. The home page's /x and /ig come in by next.config.js.
 //   reading:  Monitor > Visitors in cyber (cyber.dmarz.xyz), behind its sign-in.
 // Not counted: bots, and browsers that have opened that page (it sets the cookie me=1).
-// Only dmarz.xyz and the pages it leads to are counted: about, talks, hi, visual, writings, orbits, and the notes writings links to.
+// Only dmarz.xyz and the pages it leads to are counted: about, talks, hi, visual, writings, projects, orbits, and the notes writings links to.
 // orbits.dmarz.xyz is a server of its own behind Cloudflare's proxy; orbits.host, the shared address, is not counted.
 // New bio link: add it to REFS, to next.config.js and to the hi routes. New site: add it to SITES and to routes.
 import { stats } from "./stats.js"
@@ -18,6 +18,7 @@ const SITES = {
   "go.dmarz.xyz": { to: `https://${HOME}/` },
   "writings.dmarz.xyz": {},
   "visual.dmarz.xyz": {},
+  "projects.dmarz.xyz": {},
   "talks.dmarz.xyz": { to: `https://${HOME}/talks`, moved: true },
   "hi.dmarz.xyz": { to: "https://hi.dmarz.xyz/contact" },
   "orbits.dmarz.xyz": {},

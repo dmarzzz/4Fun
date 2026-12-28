@@ -22,6 +22,7 @@ type Entry = { name: string; href?: string; kids?: { name: string; href: string 
 const PAGES: Entry[] = [
   { name: "about", href: "/about" },
   { name: "socials", kids: OUT },
+  { name: "projects", href: "https://projects.dmarz.xyz" },
   { name: "writings", href: "https://writings.dmarz.xyz" },
   { name: "visual", href: "https://visual.dmarz.xyz" },
   { name: "talks", href: "/talks" },
